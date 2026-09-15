@@ -115,3 +115,56 @@ install.packages("psych")
 install.packages("corrplot")
 install.packages("dplyr")
 install.packages("tidyr")
+
+# R MÓDULO 10.1 reltrns ----
+
+install.packages("openxlsx")
+install.packages("moments")
+install.packages("vegan")
+install.packages("knitr")
+install.packages("kableExtra")
+install.packages("tibble")
+
+# R MÓDULO 10.2 outliers ----
+
+install.packages("openxlsx")
+install.packages("moments")
+install.packages("matrixStats")
+install.packages("gt")
+install.packages("knitr")
+install.packages("kableExtra")
+install.packages("tibble")
+
+# R MÓDULO 11.1 upgma ----
+
+install.packages("openxlsx")
+install.packages("dplyr")
+install.packages("vegan")
+install.packages("knitr")
+install.packages("kableExtra")
+install.packages("RColorBrewer")
+install.packages("gplots")
+
+# R MÓDULO 11.2 kmeans ----
+
+install.packages("openxlsx")
+install.packages("knitr")
+install.packages("kableExtra")
+install.packages("vegan")
+install.packages("tidyverse")
+install.packages("factoextra")
+install.packages("FactoMineR")
+install.packages("cluster")
+install.packages("gridExtra")
+
+# R MÓDULO 13 nmds ----
+
+install.packages("openxlsx")
+install.packages("vegan")
+install.packages("gplots")
+install.packages("tidyverse")
+install.packages("gt")
+install.packages("knitr")
+install.packages("kableExtra")
+install.packages("scatterplot3d")
+install.packages("rgl")

@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title> 27 R Modulo 15 - Comparações multivariadas | Fundamentos de Ecologia Numérica</title>
+<meta name="author" content="Prof. Elvio S. F. Medeiros">
+<meta name="author" content="Laboratório de Ecologia">
+<meta name="author" content="Universidade Estadual da Paraíba">
+<meta name="author" content="Campus V, João Pessoa, PB">
+<meta name="description" content="Procedimento de Permutações Múltiplas (MRPP) e Análise de Espécies Indicadoras (ISA)  Apresentação A Análise de Espécies Indicadoras (ISA) foi originalmente desenvolvida por (RN2094?) como uma...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content=" 27 R Modulo 15 - Comparações multivariadas | Fundamentos de Ecologia Numérica">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Procedimento de Permutações Múltiplas (MRPP) e Análise de Espécies Indicadoras (ISA)  Apresentação A Análise de Espécies Indicadoras (ISA) foi originalmente desenvolvida por (RN2094?) como uma...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content=" 27 R Modulo 15 - Comparações multivariadas | Fundamentos de Ecologia Numérica">
+<meta name="twitter:description" content="Procedimento de Permutações Múltiplas (MRPP) e Análise de Espécies Indicadoras (ISA)  Apresentação A Análise de Espécies Indicadoras (ISA) foi originalmente desenvolvida por (RN2094?) como uma...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/rglWebGL-binding-1.3.36/rglWebGL.js"></script><link href="libs/rglwidgetClass-1.3.36/rgl.css" rel="stylesheet">
+<script src="libs/rglwidgetClass-1.3.36/rglClass.src.js"></script><script src="libs/rglwidgetClass-1.3.36/utils.src.js"></script><script src="libs/rglwidgetClass-1.3.36/buffer.src.js"></script><script src="libs/rglwidgetClass-1.3.36/subscenes.src.js"></script><script src="libs/rglwidgetClass-1.3.36/shaders.src.js"></script><script src="libs/rglwidgetClass-1.3.36/shadersrc.src.js"></script><script src="libs/rglwidgetClass-1.3.36/textures.src.js"></script><script src="libs/rglwidgetClass-1.3.36/projection.src.js"></script><script src="libs/rglwidgetClass-1.3.36/mouse.src.js"></script><script src="libs/rglwidgetClass-1.3.36/init.src.js"></script><script src="libs/rglwidgetClass-1.3.36/pieces.src.js"></script><script src="libs/rglwidgetClass-1.3.36/draw.src.js"></script><script src="libs/rglwidgetClass-1.3.36/controls.src.js"></script><script src="libs/rglwidgetClass-1.3.36/selection.src.js"></script><script src="libs/rglwidgetClass-1.3.36/rglTimer.src.js"></script><script src="libs/rglwidgetClass-1.3.36/pretty.src.js"></script><script src="libs/rglwidgetClass-1.3.36/axes.src.js"></script><script src="libs/rglwidgetClass-1.3.36/animation.src.js"></script><script src="libs/CanvasMatrix4-1.3.36/CanvasMatrix.src.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+          margin-bottom: 1em;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB">Fundamentos de Ecologia Numérica</a>:
+        <small class="text-muted">Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Fundamentos de Ecologia Numérica</a></li>
+<li><a class="" href="motiv.html">Motivação</a></li>
+<li><a class="" href="plano.html">Plano de estudo</a></li>
+<li><a class="" href="org.html">Organização do livro</a></li>
+<li><a class="" href="estudar.html">Como estudar por esse livro?</a></li>
+<li><a class="" href="cita.html">Como citar esse livro</a></li>
+<li><a class="" href="download.html">Download da versão impressa</a></li>
+<li class="book-part">I. INTRODUÇÃO</li>
+<li><a class="" href="ferram.html"><span class="header-section-number">1</span> Ferramentas</a></li>
+<li><a class="" href="rrstu.html"><span class="header-section-number">2</span> Introdução ao R/RStudio</a></li>
+<li class="book-part">II. TEORIA</li>
+<li><a class="" href="amd.html"><span class="header-section-number">3</span> Teoria 1 - Introdução à Análise Multivariada de Dados (AMD)</a></li>
+<li><a class="" href="tiposE.html"><span class="header-section-number">4</span> Teoria 2 - Tipos de dados usados em AMD</a></li>
+<li><a class="" href="reltrnsT.html"><span class="header-section-number">5</span> Teoria 3 - Relativizações e transformações de dados</a></li>
+<li class="book-part">III. BASES DE DADOS</li>
+<li><a class="" href="bases.html"><span class="header-section-number">6</span> Bases de dados. Dados do PPBio Semiárido</a></li>
+<li><a class="" href="basepeixes.html"><span class="header-section-number">7</span> Base de dados I - Peixes</a></li>
+<li><a class="" href="basehab.html"><span class="header-section-number">8</span> Base de dados II - Habitat</a></li>
+<li class="book-part">IV. ESTATÍSTICAS DESCRITIVAS</li>
+<li><a class="" href="tiposR.html"><span class="header-section-number">9</span> R Módulo 1 - Sintaxe e Tipos de dados no R</a></li>
+<li><a class="" href="xls.html"><span class="header-section-number">10</span> R Módulo 2 - Importando planilhas de dados</a></li>
+<li><a class="" href="norm.html"><span class="header-section-number">11</span> R Módulo 3 - Estatísticas descritivas e normalidade</a></li>
+<li><a class="" href="testes.html"><span class="header-section-number">12</span> R Módulo 4 - Testes estatísticos</a></li>
+<li><a class="" href="correg.html"><span class="header-section-number">13</span> R Módulo 5 - Correlação e Regressão</a></li>
+<li><a class="" href="regmul.html"><span class="header-section-number">14</span> R Módulo 6 - Regressão múltipla</a></li>
+<li><a class="" href="mlgs.html"><span class="header-section-number">15</span> R Módulo 7 - Modelos lineares generalizados (GLMs)</a></li>
+<li><a class="" href="estrcom.html"><span class="header-section-number">16</span> R Módulo 8.1 - Estrutura da comunidade</a></li>
+<li><a class="" href="partdiv.html"><span class="header-section-number">17</span> R Modulo 8.2 - Decomposição da diversidade</a></li>
+<li><a class="" href="estrhab.html"><span class="header-section-number">18</span> R Módulo 9 - Estrutura do habitat</a></li>
+<li class="book-part">V. ANÁLISES MULTIVARIADAS</li>
+<li><a class="" href="reltrns.html"><span class="header-section-number">19</span> R Modulo 10.1 - Relativizações e transformações</a></li>
+<li><a class="" href="outcentr.html"><span class="header-section-number">20</span> R Módulo 10.2 - Análise de outliers baseada no desvio padrão do centróide</a></li>
+<li><a class="" href="upgma.html"><span class="header-section-number">21</span> R Módulo 11.1 - Análise de Classificação Hierárquica - SAHN</a></li>
+<li><a class="" href="kmeans.html"><span class="header-section-number">22</span> R Módulo 11.2 - Análise de Classificação Não-hierárquica - K-Means</a></li>
+<li><a class="" href="pca.html"><span class="header-section-number">23</span> R Módulo 12 - Análise de Componentes Principais - PCA</a></li>
+<li><a class="" href="dcaordgraf.html"><span class="header-section-number">24</span> R Modulo 13 - Gráficos de ordenação e DCA</a></li>
+<li><a class="" href="nmds.html"><span class="header-section-number">25</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="nmds2.html"><span class="header-section-number">26</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="active" href="marrisa.html"><span class="header-section-number">27</span> R Modulo 15 - Comparações multivariadas</a></li>
+<li class="book-part">VI. INFORMAÇÕES GERAIS</li>
+<li><a class="" href="nomes.html"><span class="header-section-number">28</span> Nomenclatura das matrizes em AMD</a></li>
+<li><a class="" href="bibliografia-geral.html">Bibliografia Geral</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="marrisa" class="section level1" number="27">
+<h1>
+<span class="header-section-number"> 27</span> R Modulo 15 - Comparações multivariadas<a class="anchor" aria-label="anchor" href="#marrisa"><i class="fas fa-link"></i></a>
+</h1>
+<div id="procedimento-de-permutações-múltiplas-mrpp-e-análise-de-espécies-indicadoras-isa" class="section level3 unnumbered">
+<h3>Procedimento de Permutações Múltiplas (MRPP) e Análise de Espécies Indicadoras (ISA)<a class="anchor" aria-label="anchor" href="#procedimento-de-permuta%C3%A7%C3%B5es-m%C3%BAltiplas-mrpp-e-an%C3%A1lise-de-esp%C3%A9cies-indicadoras-isa"><i class="fas fa-link"></i></a>
+</h3>
+</div>
+<div id="apresentação-22" class="section level3 unnumbered">
+<h3>Apresentação<a class="anchor" aria-label="anchor" href="#apresenta%C3%A7%C3%A3o-22"><i class="fas fa-link"></i></a>
+</h3>
+<p>A Análise de Espécies Indicadoras (ISA) foi originalmente desenvolvida por <span class="citation">(<a href="#ref-RN2094"><strong>RN2094?</strong></a>)</span> como uma técnica para identificar espécies que estão fortemente associadas a um grupo específico. Uma motivação para o desenvolvimento dessa técnica foi fornecer uma ferramenta para determinar quantos grupos focar em uma análise de agrupamento.</p>
+<p>Antes do desenvolvimento do ISA, a principal técnica estatística para identificar espécies associadas a grupos era a Análise de Espécies Indicadoras de Duas Vias ou <strong>T</strong>wo-<strong>W</strong>ay <strong>IN</strong>dicator <strong>SP</strong>ecies <strong>AN</strong>alysis(TWINSPAN) <span class="citation">(<a href="#ref-RN1552"><strong>RN1552?</strong></a>)</span>. O TWINSPAN é uma abordagem divisiva - parte do pressuposto de que tudo está em um grupo e depois procura maneiras de dividir esse grupo. No entanto, vários aspectos do TWINSPAN limitam muito sua utilidade:</p>
+<ul>
+<li>Não pode ser usado para grupos predefinidos.</li>
+<li>Apresenta desempenho ruim com mais de um gradiente.</li>
+<li>Envolve detalhes analíticos complexos.</li>
+<li>Baseia-se na Análise de Correspondência (CA) e, portanto, em distâncias qui-quadrado.</li>
+<li>Requer “pseudoespécies” para converter dados de abundância quantitativa em dados de presença/ausência qualitativos (colocando abundâncias em classes e considerando cada classe equivalente a uma pseudoespécie).</li>
+</ul>
+</div>
+<div id="organização-básica-19" class="section level2" number="27.1">
+<h2>
+<span class="header-section-number">27.1</span> Organização básica<a class="anchor" aria-label="anchor" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-19"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb757"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span> <span class="co">#apaga os graficos, se houver algum</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span>all<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="co">#limpa a memória</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"\014"</span><span class="op">)</span> <span class="co">#limpa o console</span></span></code></pre></div>
+<p>Instalando os pacotes necessários para esse módulo</p>
+<div class="sourceCode" id="cb758"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"indicspecies"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"gt"</span><span class="op">)</span></span></code></pre></div>
+<p>Agora vamos <strong>definir o diretório de trabalho</strong>. Esse código é usado para obter e definir o diretório de trabalho atual no R. O comando <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> retorna o caminho do diretório onde o R está lendo e salvando arquivos. O comando <code><a href="https://rdrr.io/r/base/getwd.html">setwd()</a></code> muda esse diretório de trabalho para o caminho especificado entre aspas. No seu caso, você deve ajustar o caminho para o seu próprio diretório de trabalho. <strong>Lembre de usar a barra “/” entre os diretórios. E não a contra-barra “\”.</strong></p>
+<p>Definindo o diretório de trabalho e installando os pacotes necessários:</p>
+<div class="sourceCode" id="cb759"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">setwd</a></span><span class="op">(</span><span class="st">"C:/Seu/Diretório/De/Trabalho"</span><span class="op">)</span></span></code></pre></div>
+<div id="sobre-os-dados-do-ppbio-8" class="section level3" number="27.1.1">
+<h3>
+<span class="header-section-number">27.1.1</span> Sobre os dados do PPBio<a class="anchor" aria-label="anchor" href="#sobre-os-dados-do-ppbio-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>A planilha <code>ppbio</code> contém os dados de abundância de espécies em diferentes unidades amostrais (UA’s). A base teórica dos dados do PPBio para o presente estudo pode ser vista em <a href="www.quarto.com">Base Teórica</a>. Leia antes de prosseguir.</p>
+</div>
+<div id="a-planilha-ppbio-grupos-1" class="section level3" number="27.1.2">
+<h3>
+<span class="header-section-number">27.1.2</span> A planilha PPBio Grupos<a class="anchor" aria-label="anchor" href="#a-planilha-ppbio-grupos-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Para esse módulo também usaremos a planilha <code>ppbio06-grupos</code>. Esta é uma <strong>tabela de agrupamentos</strong> guardada no arquivo <code>ppbio06-grupos.xlsx</code>, que traz os agrupamentos das UA’s definidos <em>a priori</em> no delineamento amostral do PPBio (veja a figura <a href="marrisa.html#fig:29mapa2">27.1</a>. Essa tabela contem as ~26 localidades (UAs) em períodos diferentes (linhas) x ~5 tipos de grupos aos quais cada UA foi atribuida (colunas) (dados publicados por <span class="citation">(<a href="#ref-RN2491"><strong>RN2491?</strong></a>)</span>)(veja o quadro da figura <a href="marrisa.html#fig:29codes">27.2</a>). As bases teóricas dos dados do PPBio para o presente estudo pode ser vista em <a href="www.quarto.com">Base Teórica</a>. Leia antes de prosseguir.</p>
+<div class="figure">
+<span style="display:block;" id="fig:29mapa2"></span>
+<img src="imagens/bases/com-mapa2.png" alt="Mapa com a distribuição das Unidades Amostrais entre as duas áreas prioritárias para a conservação da Caatinga (sensu PROBIO) estudadas: Buíque/Vale do rio Ipojuca (em vermelho) e Seridó/Borborema (em azul)." width="689"><p class="caption">
+Figura 27.1: Mapa com a distribuição das Unidades Amostrais entre as duas áreas prioritárias para a conservação da Caatinga (sensu PROBIO) estudadas: Buíque/Vale do rio Ipojuca (em vermelho) e Seridó/Borborema (em azul).
+</p>
+</div>
+<div class="figure">
+<span style="display:block;" id="fig:29codes"></span>
+<img src="imagens/bases/com-codes.png" alt="Quadro com a descrição do desenho amostral do primeiro ano do PPBio Semiárido (2006) e codificação dos agrupamentos *a priori*." width="534"><p class="caption">
+Figura 27.2: Quadro com a descrição do desenho amostral do primeiro ano do PPBio Semiárido (2006) e codificação dos agrupamentos <em>a priori</em>.
+</p>
+</div>
+</div>
+<div id="importando-as-planilhas-1" class="section level3" number="27.1.3">
+<h3>
+<span class="header-section-number">27.1.3</span> Importando as planilhas<a class="anchor" aria-label="anchor" href="#importando-as-planilhas-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Note que o símbolo <span style="color:green"><code>#</code></span> em programação R significa que o texto que vem depois dele é um comentário e não será executado pelo programa. Isso é útil para explicar o código ou deixar anotações.<br>
+- Ajuste a primeira linha do código abaixo para refletir <span style="color:blue">“C:/Seu/Diretório/De/Trabalho/Planilha.xlsx”</span>.<br>
+- Ajuste o parâmetro <code>sheet = ""</code> para refletir a aba correta do arquivo .xlsx a ser importado.</p>
+<div id="hello" class="greeting message" style="color: green;">
+<p><span style="color:red">ATENÇÃO</span>
+Para a matriz de peixes, escolha a aba “peixesp” da tabela de agrupamentos ´ppbio06-grupos.xlsx´; para a matriz de bentos, escolha a aba “bentos” da tabela de agrupamentos, e assim por diante.</p>
+</div>
+<p>Alternativamente você pode ir na barra de tarefas e escolhes as opções:<br>
+SESSION -&gt; SET WORKING DIRECTORY -&gt; CHOOSE DIRECTORY</p>
+<div class="sourceCode" id="cb760"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ycphs.github.io/openxlsx/index.html">openxlsx</a></span><span class="op">)</span></span>
+<span><span class="va">ppbio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06p-peixes.xlsx"</span>,</span>
+<span>                   rowNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   colNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   sheet <span class="op">=</span> <span class="st">"Sheet1"</span><span class="op">)</span></span>
+<span><span class="va">t_grps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06-grupos.xlsx"</span>,</span>
+<span>                   rowNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   colNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   sheet <span class="op">=</span> <span class="st">"peixesp"</span><span class="op">)</span></span>
+<span><span class="va">ppbio</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span> <span class="co">#[1:5,1:5] mostra apenas as linhas e colunas de 1 a 5.</span></span>
+<span><span class="va">t_grps</span></span></code></pre></div>
+<pre><code>##         ap-davis as-bimac as-fasci ch-bimac ci-ocela
+## S-R-CT1        0      194       55        0        0
+## S-R-CP1        0       19        0        0        0
+## S-A-TA1        0       23        1       13        0
+## S-R-CT2        0      142        3        3        0
+## S-R-CP2        0        5        1        0       40
+##           area ambiente UA coleta
+## S-R-CT1 Serido      rio CT      1
+## S-R-CP1 Serido      rio CP      1
+## S-A-TA1 Serido    acude TA      1
+## S-R-CT2 Serido      rio CT      2
+## S-R-CP2 Serido      rio CP      2
+## S-A-TA2 Serido    acude TA      2
+## S-R-CT3 Serido      rio CT      3
+## S-R-CP3 Serido      rio CP      3
+## S-A-TA3 Serido    acude TA      3
+## S-R-CT4 Serido      rio CT      4
+## S-R-CP4 Serido      rio CP      4
+## S-A-TA4 Serido    acude TA      4
+## B-A-MU1 Buique    acude MU      1
+## B-A-GU1 Buique    acude GU      1
+## B-R-PC2 Buique      rio PC      2
+## B-A-MU2 Buique    acude MU      2
+## B-A-GU2 Buique    acude GU      2
+## B-R-PC3 Buique      rio PC      3
+## B-A-MU3 Buique    acude MU      3
+## B-A-GU3 Buique    acude GU      3
+## B-R-PC4 Buique      rio PC      4
+## B-A-MU4 Buique    acude MU      4
+## B-A-GU4 Buique    acude GU      4</code></pre>
+</div>
+</div>
+<div id="reinício-1-3" class="section level2" number="27.2">
+<h2>
+<span class="header-section-number">27.2</span> REINÍCIO 1<a class="anchor" aria-label="anchor" href="#rein%C3%ADcio-1-3"><i class="fas fa-link"></i></a>
+</h2>
+<div id="hello" class="greeting message" style="color: green;">
+<p><span style="color:red">ATENÇÃO</span> Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</p>
+</div>
+<div class="sourceCode" id="cb762"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m_bruta</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ppbio</span><span class="op">)</span>   <span class="co"># &lt;1&gt;</span></span></code></pre></div>
+<ol style="list-style-type: decimal">
+<li>Aqui usaremos as matrizes relativizadas/transformadas/particionadas, etc</li>
+</ol>
+<p>Podemos exibir a planilha depois de ter sido importada para o ambiente R/RStudio usando as funções <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code>, <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> ou <code><a href="https://rdrr.io/r/utils/head.html">head()</a></code>. Note que essas funções são case-sensitive. A função <code>ignore.case()</code> é uma função do pacote stringr que modifica um padrão para que ele não considere o caso das letras nas correspondências. Por exemplo, se você quiser encontrar todas as ocorrências da letra “a” em um vetor de caracteres, independente de ser “A” ou “a”, você pode usar essa função.</p>
+<div class="sourceCode" id="cb763"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#View(m_bruta)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span></span></code></pre></div>
+<p>A função <code><a href="https://rdrr.io/r/utils/head.html">head()</a></code> no RStudio é uma forma de ver as primeiras (n=6) linhas de um objeto, como um vetor, uma matriz, um data frame ou uma lista. Ela é útil para ter uma ideia do conteúdo e da estrutura do objeto.</p>
+<p>Também podemos explorar as características da planilha usando as funções <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code>, <code><a href="https://rdrr.io/r/base/mode.html">mode()</a></code>, <code><a href="https://rdrr.io/r/base/class.html">class()</a></code> e <code><a href="https://rdrr.io/r/base/length.html">length()</a></code>. O número de observações ou tamanho do vetor depende do tipo de dados, se eles são uma <code>matrix</code> ou um <code>data.frame</code>.</p>
+<div class="sourceCode" id="cb764"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mode.html">mode</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span></span>
+<span><span class="co">#?str</span></span></code></pre></div>
+<pre><code>## 'data.frame':    23 obs. of  35 variables:
+##  $ ap-davis : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ as-bimac : num  194 19 23 142 5 46 206 16 234 0 ...
+##  $ as-fasci : num  55 0 1 3 1 0 64 0 7 1 ...
+##  $ ch-bimac : num  0 0 13 3 0 178 0 0 238 0 ...
+##  $ ci-ocela : num  0 0 0 0 40 0 0 13 0 0 ...
+##  $ ci-orien : num  5 0 0 69 9 0 25 24 0 5 ...
+##  $ co-macro : num  0 0 0 0 0 0 0 0 2 0 ...
+##  $ co-heter : num  1 0 0 0 0 0 0 0 0 0 ...
+##  $ cr-menez : num  14 0 0 4 0 0 8 0 0 1 ...
+##  $ cu-lepid : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ cy-gilbe : num  0 0 0 0 0 0 0 0 0 50 ...
+##  $ ge-brasi : num  3 0 0 0 0 0 1 0 0 3 ...
+##  $ he-margi : num  0 0 0 1 0 0 0 0 0 1 ...
+##  $ ho-malab : num  1 5 0 17 10 2 31 4 20 4 ...
+##  $ hy-pusar : num  9 2 0 43 2 0 11 0 0 3 ...
+##  $ le-melan : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ le-piau  : num  3 0 0 1 3 0 2 1 0 0 ...
+##  $ le-taeni : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ mo-costa : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ mo-lepid : num  39 0 0 1 0 0 0 0 0 0 ...
+##  $ or-nilot : num  36 0 0 77 0 0 138 0 0 73 ...
+##  $ pa-manag : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ pimel-sp : num  6 0 0 0 0 0 0 0 0 0 ...
+##  $ po-retic : num  0 0 0 20 0 0 5 0 0 0 ...
+##  $ po-vivip : num  47 15 0 221 32 0 326 10 0 28 ...
+##  $ pr-brevi : num  5 0 1 15 5 2 164 0 0 59 ...
+##  $ ps-rhomb : num  0 0 0 0 0 0 1 0 0 0 ...
+##  $ ps-genise: num  0 0 0 0 0 0 1 0 0 0 ...
+##  $ se-heter : num  40 14 4 60 0 0 38 0 0 3 ...
+##  $ se-piaba : num  68 0 0 0 0 0 0 0 0 0 ...
+##  $ se-spilo : num  0 0 0 0 0 0 1 0 0 0 ...
+##  $ st-noton : num  1 0 0 25 0 0 115 0 0 64 ...
+##  $ sy-marmo : num  0 0 0 0 1 0 0 0 0 0 ...
+##  $ te-chalc : num  0 0 0 0 0 0 0 0 0 0 ...
+##  $ tr-signa : num  18 0 0 15 0 0 7 0 0 141 ...
+## [1] "list"
+## [1] "data.frame"</code></pre>
+<p>O símbolo <code>?</code> é usado para acessar a documentação de uma função ou um pacote no R. Como mostrado acima você pode saber mais sobre a função <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code>, usando o comando <code><a href="https://rdrr.io/r/utils/str.html">?str</a></code>. Isso vai abrir uma página no menu de ajuda com a descrição, os argumentos, os valores de retorno e os exemplos da função <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code>. Você também pode usar o símbolo <code>?</code> para obter informações sobre um pacote inteiro. Por exemplo, se você quiser saber mais sobre o pacote <code>openxlsx</code>, você pode digitar <code><a href="https://rdrr.io/pkg/openxlsx/man/openxlsx.html">?openxlsx</a></code>. Isso vai abrir uma página com a visão geral, a instalação, os recursos e as referências do pacote solicitado.</p>
+<p>Podemos agora calcular o número e a proporção de zeros na matriz usando as funções <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code> e <code><a href="https://rdrr.io/r/base/length.html">length()</a></code> (Você pode pesquisar o que faz a função <code><a href="https://rdrr.io/r/base/length.html">length()</a></code> usando o comando <code><a href="https://rdrr.io/r/base/length.html">?length</a></code>).</p>
+<div id="tamanho-da-matriz-2" class="section level3" number="27.2.1">
+<h3>
+<span class="header-section-number">27.2.1</span> Tamanho da matriz<a class="anchor" aria-label="anchor" href="#tamanho-da-matriz-2"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb766"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span> <span class="co">#menor e maior valores</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span> <span class="co">#no. de colunas</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span> <span class="co">#no. de N colunas</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span> <span class="co">#no. de M linhas</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lengths.html">lengths</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span><span class="op">)</span> <span class="co">#soma os nos. de colunas</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span><span class="op">)</span> <span class="co">#tamanho da matriz m x n</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">m_bruta</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="co"># número de observações igual a zero</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">m_bruta</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="co"># número de observações maiores que zero</span></span>
+<span><span class="va">zeros</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">m_bruta</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">*</span><span class="fl">100</span> <span class="co"># proporção de zeros na matriz</span></span>
+<span><span class="va">zeros</span></span></code></pre></div>
+<pre><code>## [1]   0 511
+## [1] 35
+## [1] 35
+## [1] 23
+## [1] 805
+## [1] 805
+## [1] 620
+## [1] 185
+## [1] 77.01863</code></pre>
+<p>A matriz de dados apresenta um total de 805 valores que variam entre 0, 511 (menor e maior valores). A matriz m x n tem 23 linhas e 35 colunas. Existem 620 observações iguais a zero e 185 observações maiores que zero, representando um percentual de 77% dos valores sendo zeros.</p>
+<p>Essas informações podem ser resumidas na Tabela <a href="marrisa.html#tab:8tam">27.1</a> que será gerada abaixo.</p>
+<div class="sourceCode" id="cb768"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tamanho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  Função <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"range"</span>, <span class="st">"lenght"</span>, <span class="st">"m cols"</span>, <span class="st">"n linhas"</span>, <span class="st">"Tamanho"</span>, <span class="st">"Tamanho"</span>,</span>
+<span>             <span class="st">"Zeros"</span>, <span class="st">"Nao zeros"</span>, <span class="st">"% Zeros"</span><span class="op">)</span>,</span>
+<span>  Resultado <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span>, collapse <span class="op">=</span> <span class="st">" - "</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span>,</span>
+<span>                <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lengths.html">lengths</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">m_bruta</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span>,</span>
+<span>                <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">m_bruta</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">zeros</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">tamanho</span></span></code></pre></div>
+<pre><code>##      Função Resultado
+## 1     range   0 - 511
+## 2    lenght        35
+## 3    m cols        35
+## 4  n linhas        23
+## 5   Tamanho       805
+## 6   Tamanho       805
+## 7     Zeros       620
+## 8 Nao zeros       185
+## 9   % Zeros        77</code></pre>
+<div class="inline-table"><table class="table table-sm">
+<caption>
+<span id="tab:8tam">Tabela 27.1: </span>Resumo das informações sobre o tamanho da matriz</caption>
+<thead><tr class="header">
+<th align="left">Função</th>
+<th align="left">Resultado</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">range</td>
+<td align="left">0 - 511</td>
+</tr>
+<tr class="even">
+<td align="left">lenght</td>
+<td align="left">35</td>
+</tr>
+<tr class="odd">
+<td align="left">m cols</td>
+<td align="left">35</td>
+</tr>
+<tr class="even">
+<td align="left">n linhas</td>
+<td align="left">23</td>
+</tr>
+<tr class="odd">
+<td align="left">Tamanho</td>
+<td align="left">805</td>
+</tr>
+<tr class="even">
+<td align="left">Tamanho</td>
+<td align="left">805</td>
+</tr>
+<tr class="odd">
+<td align="left">Zeros</td>
+<td align="left">620</td>
+</tr>
+<tr class="even">
+<td align="left">Nao zeros</td>
+<td align="left">185</td>
+</tr>
+<tr class="odd">
+<td align="left">% Zeros</td>
+<td align="left">77</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ou seja, temos uma matriz de tamanho <code>m x n</code> igual a 23 objetos por 35 atributos, onde 77.02% dos valores da matriz são iguais a zero!</p>
+</div>
+</div>
+<div id="classificação-2" class="section level2" number="27.3">
+<h2>
+<span class="header-section-number">27.3</span> Classificação<a class="anchor" aria-label="anchor" href="#classifica%C3%A7%C3%A3o-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>Criando uma classificação baseada na distância Bray-Curtis e UPGMA como método de fusão, criada a partir da matriz de dados relativizada pelo total das colunas e transformada pelo arco seno da raiz quadrada.</p>
+<div class="sourceCode" id="cb770"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://vegandevs.github.io/vegan/">vegan</a></span><span class="op">)</span></span>
+<span><span class="va">m_trns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">asin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/decostand.html">decostand</a></span><span class="op">(</span><span class="va">m_bruta</span>,</span>
+<span>                               method<span class="op">=</span><span class="st">"total"</span>, MARGIN <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">vegdist</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/vegdist.html">vegdist</a></span><span class="op">(</span><span class="va">m_trns</span>, method <span class="op">=</span> <span class="st">"bray"</span>,</span>
+<span>                   diag <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   upper <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">cluster</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/hclust.html">hclust</a></span><span class="op">(</span><span class="va">vegdist</span>, method <span class="op">=</span> <span class="st">"average"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">cluster</span>, main <span class="op">=</span> <span class="st">"Cluster Dendrogram - Bray-Curtis"</span><span class="op">)</span></span>
+<span><span class="co">#rect.hclust(cluster, k = 3, h = NULL) </span></span>
+<span><span class="co">#h = 0.8 fornece os grupos formados na altura h</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">as.matrix</a></span><span class="op">(</span><span class="va">vegdist</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##           S-R-CT1   S-R-CP1   S-A-TA1   S-R-CT2   S-R-CP2   S-A-TA2
+## S-R-CT1 0.0000000 0.8743721 0.9338269 0.6274997 0.8106894 0.9420728
+## S-R-CP1 0.8743721 0.0000000 0.6833816 0.7759468 0.7726098 0.7342613
+## S-A-TA1 0.9338269 0.6833816 0.0000000 0.8789631 0.9178304 0.5700984
+## S-R-CT2 0.6274997 0.7759468 0.8789631 0.0000000 0.7280378 0.8836068
+## S-R-CP2 0.8106894 0.7726098 0.9178304 0.7280378 0.0000000 0.8915271
+## S-A-TA2 0.9420728 0.7342613 0.5700984 0.8836068 0.8915271 0.0000000</code></pre>
+<div class="inline-figure"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-455-1.png" alt="" width="672"></div>
+</div>
+<div id="histórico-das-fusões-3" class="section level2" number="27.4">
+<h2>
+<span class="header-section-number">27.4</span> Histórico das fusões<a class="anchor" aria-label="anchor" href="#hist%C3%B3rico-das-fus%C3%B5es-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Criamos agora o histórico das fusões dos objetos. Na tabela gerada, as duas primeiras colunas (No. e UA) representam o número (No.) atribuido a cada unidade amostral (UA). As duas colunas subsequentes (Cluster1 e Cluster2) representam o par de objetos (indicado pelo sinal de “-”) ou grupo de objetos (indicado pela ausência do sinal de “-”) que foram agrupadas. A coluna Height, indica o valor de similaridade na qual um dado par de objetos (ou grupo de objetos) foi agrupado. O valor aproximado de Height também pode ser visualizado no eixo do dendrograma. Por último, na coluna Histórico, é mostrada a sequência das fusões da primeira até a <code>m-1</code> última fusão entre os dois últimos grupos. Nesse caso, 22.</p>
+<div class="sourceCode" id="cb772"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">merge</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">cluster</span><span class="op">$</span><span class="va">merge</span><span class="op">)</span></span>
+<span><span class="va">merge</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">merge</span><span class="op">)</span><span class="op">+</span><span class="fl">1</span>,<span class="op">]</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"0"</span>,<span class="st">"0"</span><span class="op">)</span></span>
+<span><span class="va">height</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">cluster</span><span class="op">$</span><span class="va">height</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">height</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">height</span><span class="op">)</span><span class="op">+</span><span class="fl">1</span>,<span class="op">]</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"1.0"</span><span class="op">)</span></span>
+<span><span class="va">fusoes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Cluster <span class="op">=</span> <span class="va">merge</span>, Height <span class="op">=</span> <span class="va">height</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">fusoes</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Cluster1"</span>, <span class="st">"Cluster2"</span>, <span class="st">"Height"</span><span class="op">)</span></span>
+<span><span class="va">UA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/rownames.html">rownames_to_column</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">m_trns</span><span class="op">[</span>, <span class="fl">0</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">UA</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"No. e UA"</span><span class="op">)</span></span>
+<span><span class="va">fusoes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">UA</span>, <span class="va">fusoes</span><span class="op">)</span></span>
+<span><span class="va">fusoes</span><span class="op">$</span><span class="va">Histórico</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">fusoes</span><span class="op">)</span></span>
+<span><span class="va">fusoes</span></span></code></pre></div>
+<pre><code>##    No. e UA Cluster1 Cluster2 Height Histórico
+## 1   S-R-CT1      -20      -23   0.14         1
+## 2   S-R-CP1       -8      -11   0.26         2
+## 3   S-A-TA1      -17        1   0.28         3
+## 4   S-R-CT2      -19      -22   0.37         4
+## 5   S-R-CP2       -6      -12   0.41         5
+## 6   S-A-TA2       -4      -10   0.46         6
+## 7   S-R-CT3      -16        4   0.48         7
+## 8   S-R-CP3       -5        2   0.53         8
+## 9   S-A-TA3      -13        7   0.56         9
+## 10  S-R-CT4       -9        5   0.57        10
+## 11  S-R-CP4       -7        6   0.59        11
+## 12  S-A-TA4      -14        3   0.61        12
+## 13  B-A-MU1       -2       -3   0.68        13
+## 14  B-A-GU1       -1       11   0.68        14
+## 15  B-R-PC2      -15      -18   0.69        15
+## 16  B-A-MU2      -21       14   0.75        16
+## 17  B-A-GU2       10       13   0.76        17
+## 18  B-R-PC3        9       12   0.79        18
+## 19  B-A-MU3        8       16    0.8        19
+## 20  B-A-GU3       17       19   0.85        20
+## 21  B-R-PC4       15       20   0.89        21
+## 22  B-A-MU4       18       21   0.91        22
+## 23  B-A-GU4        0        0    1.0        23</code></pre>
+<p>No código acima, <code>h = 0.8</code> fornece os grupos formados na altura <code>h</code> do eixos das distâncias do dendrograma. Ou seja, no dendrograma, o eixo y (HEIGHT, “h”) representa o valor da distancia escolhida entre os objetos ou grupos de objetos. Portanto, se dois objetos ou grupos de objetos foram agrupados num dado valor (0.8, por exemplo) no eixo <code>height</code>, isso significa que a distancia entre esses objetos é 0.8.</p>
+</div>
+<div id="mrpp" class="section level2" number="27.5">
+<h2>
+<span class="header-section-number">27.5</span> MRPP<a class="anchor" aria-label="anchor" href="#mrpp"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>M</strong>ulti-<strong>R</strong>esponse <strong>P</strong>ermutation <strong>P</strong>rocedure</p>
+</div>
+<div id="reinício-2-2" class="section level2" number="27.6">
+<h2>
+<span class="header-section-number">27.6</span> REINÍCIO 2<a class="anchor" aria-label="anchor" href="#rein%C3%ADcio-2-2"><i class="fas fa-link"></i></a>
+</h2>
+<div id="hello" class="greeting message" style="color: green;">
+<p><span style="color:red">ATENÇÃO</span> Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</p>
+</div>
+<div class="sourceCode" id="cb774"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m_trab</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span>   <span class="co"># &lt;1&gt;</span></span></code></pre></div>
+<ol style="list-style-type: decimal">
+<li>Aqui usaremos as matrizes relativizadas/transformadas/particionadas, etc</li>
+</ol>
+<p><a href="https://sites.ualberta.ca/~ahamann/teaching/renr690/labs/Lab6.pdf">Lab6</a></p>
+<div class="sourceCode" id="cb775"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://vegandevs.github.io/vegan/">vegan</a></span><span class="op">)</span></span>
+<span><span class="va">t_grps</span></span>
+<span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="va">t_grps</span><span class="op">$</span><span class="va">area</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="va">mrpp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">t_grps</span>, <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/mrpp.html">mrpp</a></span><span class="op">(</span><span class="va">m_trab</span>, <span class="va">grp</span>, distance<span class="op">=</span><span class="st">"bray"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">mrpp</span></span>
+<span><span class="co">#teste de hipótese</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">mrpp</span><span class="op">)</span></span>
+<span><span class="va">p_value</span> <span class="op">&lt;-</span> <span class="va">mrpp</span><span class="op">$</span><span class="va">Pvalue</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"p-value: %.10f"</span>, <span class="va">p_value</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># Conditional statement to check the p-value and print the appropriate message</span></span>
+<span><span class="kw">if</span> <span class="op">(</span><span class="va">p_value</span> <span class="op">&lt;</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"Existe diferença significativa porquê o valor de p é %.10f, sendo menor que o nível de significância de 0.05."</span>, <span class="va">p_value</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html">sprintf</a></span><span class="op">(</span><span class="st">"Não existe diferença significativa porquê o valor de p é %.10f, sendo maior ou igual ao nível de significância de 0.05."</span>, <span class="va">p_value</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<pre><code>##           area ambiente UA coleta
+## S-R-CT1 Serido      rio CT      1
+## S-R-CP1 Serido      rio CP      1
+## S-A-TA1 Serido    acude TA      1
+## S-R-CT2 Serido      rio CT      2
+## S-R-CP2 Serido      rio CP      2
+## S-A-TA2 Serido    acude TA      2
+## S-R-CT3 Serido      rio CT      3
+## S-R-CP3 Serido      rio CP      3
+## S-A-TA3 Serido    acude TA      3
+## S-R-CT4 Serido      rio CT      4
+## S-R-CP4 Serido      rio CP      4
+## S-A-TA4 Serido    acude TA      4
+## B-A-MU1 Buique    acude MU      1
+## B-A-GU1 Buique    acude GU      1
+## B-R-PC2 Buique      rio PC      2
+## B-A-MU2 Buique    acude MU      2
+## B-A-GU2 Buique    acude GU      2
+## B-R-PC3 Buique      rio PC      3
+## B-A-MU3 Buique    acude MU      3
+## B-A-GU3 Buique    acude GU      3
+## B-R-PC4 Buique      rio PC      4
+## B-A-MU4 Buique    acude MU      4
+## B-A-GU4 Buique    acude GU      4
+## 
+## Call:
+## mrpp(dat = m_trab, grouping = grp, distance = "bray") 
+## 
+## Dissimilarity index: bray 
+## Weights for groups:  n 
+## 
+## Class means and counts:
+## 
+##       Buique Serido
+## delta 0.8246 0.796 
+## n     11     12    
+## 
+## Chance corrected within-group agreement A: 0.04612 
+## Based on observed delta 0.8097 and expected delta 0.8488 
+## 
+## Significance of delta: 0.001 
+## Permutation: free
+## Number of permutations: 999
+## 
+## List of 13
+##  $ call        : language mrpp(dat = m_trab, grouping = grp, distance = "bray")
+##  $ delta       : num 0.81
+##  $ E.delta     : num 0.849
+##  $ CS          : logi NA
+##  $ n           : Named int [1:2] 11 12
+##   ..- attr(*, "names")= chr [1:2] "Buique" "Serido"
+##  $ classdelta  : Named num [1:2] 0.825 0.796
+##   ..- attr(*, "names")= chr [1:2] "Buique" "Serido"
+##  $ Pvalue      : num 0.001
+##  $ A           : num 0.0461
+##  $ distance    : chr "bray"
+##  $ weight.type : num 1
+##  $ boot.deltas : num [1:999] 0.861 0.843 0.86 0.857 0.83 ...
+##  $ permutations: int 999
+##  $ control     :List of 12
+##   ..$ within     :List of 6
+##   .. ..$ type    : chr "free"
+##   .. ..$ constant: logi FALSE
+##   .. ..$ mirror  : logi FALSE
+##   .. ..$ ncol    : NULL
+##   .. ..$ nrow    : NULL
+##   .. ..$ call    : language Within()
+##   .. ..- attr(*, "class")= chr "Within"
+##   ..$ plots      :List of 7
+##   .. ..$ strata    : NULL
+##   .. ..$ type      : chr "none"
+##   .. ..$ mirror    : logi FALSE
+##   .. ..$ ncol      : NULL
+##   .. ..$ nrow      : NULL
+##   .. ..$ plots.name: chr "NULL"
+##   .. ..$ call      : language Plots()
+##   .. ..- attr(*, "class")= chr "Plots"
+##   ..$ blocks     : NULL
+##   ..$ nperm      : num 999
+##   ..$ complete   : logi FALSE
+##   ..$ maxperm    : num 9999
+##   ..$ minperm    : num 5040
+##   ..$ all.perms  : NULL
+##   ..$ make       : logi TRUE
+##   ..$ observed   : logi FALSE
+##   ..$ blocks.name: chr "NULL"
+##   ..$ call       : language how(nperm = 999)
+##   ..- attr(*, "class")= chr "how"
+##  - attr(*, "class")= chr "mrpp"
+## [1] "p-value: 0.0010000000"
+## [1] "Existe diferença significativa porquê o valor de p é 0.0010000000, sendo menor que o nível de significância de 0.05."</code></pre>
+<div id="interpretação-da-mrpp" class="section level3" number="27.6.1">
+<h3>
+<span class="header-section-number">27.6.1</span> Interpretação da MRPP<a class="anchor" aria-label="anchor" href="#interpreta%C3%A7%C3%A3o-da-mrpp"><i class="fas fa-link"></i></a>
+</h3>
+<p>Os resultados da análise MRPP fornecem várias informações importantes sobre a dissimilaridade entre grupos e a significância dessa dissimilaridade:</p>
+<p>Foi usada a medida de distância de <em>bray</em>.</p>
+<p>Sobre as médias e contagens das classes: Esta seção fornece as médias de dissimilaridade (delta) e as contagens (n) para cada grupo. Neste caso, os grupos e suas contagens foram <em>11, 12</em>, e a média de dissimilaridade foi de <em>0.8245795, 0.7960057</em> para seu respectivo grupo. A contagem indica o número de amostras em cada grupo.</p>
+<p>Concordância Dentro do Grupo Corrigida para o Acaso (A) ou “Chance Corrected Within-Group Agreement”: Esta métrica, que varia de 0 a 1, mede a concordância dentro dos grupos após considerar o acaso. Um valor próximo de 1 indica alta concordância dentro dos grupos, enquanto um valor próximo de 0 indica baixa concordância além do que seria esperado apenas pelo acaso.</p>
+<p>De acordo com MCCUNE um valor esperado seria de XXX para o caso de XXX. Para essa análise o valor de A observado foi de <em>0.0461153</em></p>
+<p>Significância do Delta: A significância do índice de dissimilaridade observado (delta) é avaliada usando um teste de permutação (“Bootstrapping”). Neste caso, o valor <strong>p</strong> associado ao índice de dissimilaridade observado foi de <em>0.001</em>, sugerindo que a dissimilaridade observada não é estatisticamente significativa no nível de significância convencional de 0.05.</p>
+<p>Permutação: O método de permutação usado para avaliar a significância é indicado como <em>free</em>, o que significa que o número de permutações não foi restrito a um valor específico, mas sim foi permitido variar com base nos recursos computacionais disponíveis.</p>
+<p>Número de Permutações: O número de permutações realizadas na análise foi de <em>999</em>.</p>
+</div>
+<div id="interpretação-dos-resultados-do-output-ou-call-do-r" class="section level3" number="27.6.2">
+<h3>
+<span class="header-section-number">27.6.2</span> Interpretação dos resultados do <code>output</code> ou <code>Call</code> do R<a class="anchor" aria-label="anchor" href="#interpreta%C3%A7%C3%A3o-dos-resultados-do-output-ou-call-do-r"><i class="fas fa-link"></i></a>
+</h3>
+<p>O MRPP é uma técnica estatística usada para testar se há uma diferença significativa entre dois ou mais grupos com base em uma matriz de dissimilaridade (ou distância). No seu caso, você está comparando dois grupos, 11, 12, usando o índice de dissimilaridade de bray.</p>
+<p>Resultados
+Matriz de Dissimilaridade e Grupos:</p>
+<p>Dissimilarity index: bray: Você usou o índice de Bray-Curtis para medir a dissimilaridade entre os elementos dos grupos.
+Groups (grp): Você tem dois grupos chamados 11, 12.</p>
+<p>Médias e Contagens dos Grupos:</p>
+<p>Class means and counts: Isso mostra a média de dissimilaridade dentro de cada grupo e a contagem de amostras em cada grupo.
+Buique: Média de dissimilaridade interna de 0.8246 com 11 amostras.
+Serido: Média de dissimilaridade interna de 0.796 com 12 amostras.</p>
+<p>Concordância Dentro do Grupo Corrigida para o Acaso (A):</p>
+<p>Chance corrected within-group agreement A: Este valor mede o grau de similaridade dentro dos grupos, corrigido pelo acaso. O valor de 0.0461153 indica que há uma pequena similaridade interna dentro dos grupos. Um valor de A próximo de 1 indicaria alta similaridade interna, enquanto um valor próximo de 0 indicaria que a similaridade interna é apenas o que seria esperado pelo acaso.</p>
+<p>Delta Observado e Esperado:</p>
+<p>Observed delta: A média de dissimilaridade observada (0.8097) entre os elementos dos grupos.
+Expected delta: A média de dissimilaridade esperada (0.8488) entre os elementos dos grupos se não houvesse nenhuma estrutura nos dados, ou seja, se os grupos fossem formados ao acaso.</p>
+<p>Significância Estatística (P-valor):</p>
+<p>Significance of delta: O p-valor de 0.001 indica que há uma diferença significativa entre os grupos “Buique” e “Serido”. Um p-valor menor que 0.05 geralmente sugere que a diferença observada é estatisticamente significativa e não é devida ao acaso.
+Permutações:</p>
+<p>Permutation: free: Permutações foram usadas para calcular a significância.
+Number of permutations: 999: Foram realizadas 999 permutações para avaliar a significância do resultado.</p>
+<p>Resumo
+Os resultados do MRPP indicam que há uma diferença estatisticamente significativa entre os grupos “Buique” e “Serido” com base nas suas dissimilaridades internas medidas pelo índice de Bray-Curtis. A similaridade dentro dos grupos é um pouco maior do que seria esperado ao acaso, mas ainda é relativamente baixa.</p>
+</div>
+<div id="gráfico-da-mrpp" class="section level3" number="27.6.3">
+<h3>
+<span class="header-section-number">27.6.3</span> Gráfico da MRPP<a class="anchor" aria-label="anchor" href="#gr%C3%A1fico-da-mrpp"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb777"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="va">def.par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>no.readonly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/layout.html">layout</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">2</span>,nr<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">ord</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/metaMDS.html">metaMDS</a></span><span class="op">(</span><span class="va">m_trab</span>, distance<span class="op">=</span><span class="st">"bray"</span><span class="op">)</span>, type<span class="op">=</span><span class="st">"text"</span>, display<span class="op">=</span><span class="st">"sites"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">t_grps</span>, <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordihull.html">ordihull</a></span><span class="op">(</span><span class="va">ord</span>, <span class="va">grp</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">mrpp</span>, <span class="op">{</span></span>
+<span>  <span class="va">fig.dist</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">boot.deltas</span>, xlim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/range.html">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">delta</span>,<span class="va">boot.deltas</span><span class="op">)</span><span class="op">)</span>, </span>
+<span>                 main<span class="op">=</span><span class="st">"Test of Differences Among Groups"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>v<span class="op">=</span><span class="va">delta</span><span class="op">)</span>; </span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="va">delta</span>, <span class="fl">2</span><span class="op">*</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">fig.dist</span><span class="op">$</span><span class="va">counts</span><span class="op">)</span>, adj <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>,</span>
+<span>     <span class="fu"><a href="https://rdrr.io/r/base/expression.html">expression</a></span><span class="op">(</span><span class="fu">bold</span><span class="op">(</span><span class="va">delta</span><span class="op">)</span><span class="op">)</span>, cex<span class="op">=</span><span class="fl">1.5</span> <span class="op">)</span>  <span class="op">}</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span><span class="va">def.par</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Square root transformation
+## Wisconsin double standardization
+## Run 0 stress 0.1474521 
+## Run 1 stress 0.1474521 
+## ... Procrustes: rmse 0.000003044186  max resid 0.000007311924 
+## ... Similar to previous best
+## Run 2 stress 0.2050559 
+## Run 3 stress 0.1474521 
+## ... Procrustes: rmse 0.000007819657  max resid 0.00002466647 
+## ... Similar to previous best
+## Run 4 stress 0.1474521 
+## ... Procrustes: rmse 0.000007133121  max resid 0.00002026352 
+## ... Similar to previous best
+## Run 5 stress 0.1474521 
+## ... Procrustes: rmse 0.000004610154  max resid 0.00001060424 
+## ... Similar to previous best
+## Run 6 stress 0.1474521 
+## ... Procrustes: rmse 0.00003263763  max resid 0.0000957908 
+## ... Similar to previous best
+## Run 7 stress 0.1872272 
+## Run 8 stress 0.1474521 
+## ... Procrustes: rmse 0.00005136052  max resid 0.0001371315 
+## ... Similar to previous best
+## Run 9 stress 0.1474521 
+## ... New best solution
+## ... Procrustes: rmse 0.0000008040206  max resid 0.0000017848 
+## ... Similar to previous best
+## Run 10 stress 0.1474521 
+## ... Procrustes: rmse 0.000004676698  max resid 0.00001438798 
+## ... Similar to previous best
+## Run 11 stress 0.1474521 
+## ... Procrustes: rmse 0.000002466634  max resid 0.000006837677 
+## ... Similar to previous best
+## Run 12 stress 0.1474521 
+## ... Procrustes: rmse 0.000003507364  max resid 0.000009859576 
+## ... Similar to previous best
+## Run 13 stress 0.1474521 
+## ... Procrustes: rmse 0.000001812695  max resid 0.000004848715 
+## ... Similar to previous best
+## Run 14 stress 0.1474521 
+## ... Procrustes: rmse 0.00004211267  max resid 0.0001073346 
+## ... Similar to previous best
+## Run 15 stress 0.1474521 
+## ... Procrustes: rmse 0.000004157648  max resid 0.0000110462 
+## ... Similar to previous best
+## Run 16 stress 0.1474521 
+## ... Procrustes: rmse 0.000001691882  max resid 0.00000517566 
+## ... Similar to previous best
+## Run 17 stress 0.1474521 
+## ... Procrustes: rmse 0.000002260599  max resid 0.000006548563 
+## ... Similar to previous best
+## Run 18 stress 0.1474521 
+## ... Procrustes: rmse 0.0000007507506  max resid 0.000002071832 
+## ... Similar to previous best
+## Run 19 stress 0.1928539 
+## Run 20 stress 0.3131813 
+## *** Best solution repeated 10 times</code></pre>
+<div class="figure">
+<span style="display:block;" id="fig:29mrpp"></span>
+<img src="fundamentos_de_ecologia_numerica_files/figure-html/29mrpp-1.png" alt="Ordenação dos dados mostrando o agrupamento escolhido (`r print(grp)` da tabela de grupos e teste (sigma) de diferenças entre os grupos." width="672"><p class="caption">
+Figura 27.3: Ordenação dos dados mostrando o agrupamento escolhido (<code>r print(grp)</code> da tabela de grupos e teste (sigma) de diferenças entre os grupos.
+</p>
+</div>
+<p>Ver (<a href="https://stackoverflow.com/questions/68784131/creating-a-3-dimensional-nmds-plot-using-ordiplot3d-but-struggling-to-have-row-l" class="uri">https://stackoverflow.com/questions/68784131/creating-a-3-dimensional-nmds-plot-using-ordiplot3d-but-struggling-to-have-row-l</a>)</p>
+<p>Na figura <a href="marrisa.html#fig:29mrpp">27.3</a> observa-se (a esquerda) a distribuição da UA’s no espaço da Ordenação e o agrupamento de acordo com . A direita observa-se a distribuição de frequência de delta. O delta esperado foi de 0.8488147, enquanto que o delta observado foi de 0.8096714 sifnificativamente menor, com um valor de <em>p</em> de 0.001 (A=0.0461153).</p>
+<p>No geral, esses resultados indicam que há diferença estatisticamente significativa entre os grupos avaliados para essa comparação específica com base nas relativizações e transformações utilizadas e na medida de distância escolhida, pois a dissimilaridade observada não é significativamente diferente do que seria esperado apenas pelo acaso.</p>
+</div>
+<div id="interpretação-do-gráfico" class="section level3" number="27.6.4">
+<h3>
+<span class="header-section-number">27.6.4</span> Interpretação do Gráfico<a class="anchor" aria-label="anchor" href="#interpreta%C3%A7%C3%A3o-do-gr%C3%A1fico"><i class="fas fa-link"></i></a>
+</h3>
+<p>O gráfico está dividido em duas partes:</p>
+<p>Gráfico NMDS (Non-metric Multidimensional Scaling) à esquerda:</p>
+<p>O NMDS é uma técnica de ordenação que representa dados de alta dimensão em um espaço de menor dimensão (neste caso, duas dimensões).
+Os pontos representam amostras dos dois grupos, “Buique” (B) e “Serido” (S).
+As siglas no gráfico (como “S-R-CP2” ou “B-A-MU1”) são identificadores das amostras.
+As distâncias entre os pontos refletem as dissimilaridades entre as amostras. Pontos mais próximos são mais semelhantes, enquanto pontos mais distantes são mais diferentes.
+As linhas conectando os pontos representam o agrupamento dos pontos por grupo.</p>
+<p>Histograma de Permutações à direita:</p>
+<p>Este histograma mostra a distribuição dos valores delta (δ) gerados por permutações aleatórias das amostras.</p>
+<p>O eixo x representa os valores de delta (δ).</p>
+<p>O eixo y mostra a frequência com que cada valor de delta apareceu nas permutações.</p>
+<p>A barra vertical indica o valor observado de delta (0.8097) e está localizada à esquerda da distribuição de permutações, sugerindo que o valor observado é menor que a maioria dos valores permutados.</p>
+<p>Isso suporta a conclusão de que as diferenças observadas entre os grupos “Buique” e “Serido” são estatisticamente significativas e não são devidas ao acaso.</p>
+<p>Resumo da Interpretação
+Gráfico NMDS: Mostra a separação e a relação entre as amostras dos dois grupos. Amostras do mesmo grupo estão mais próximas umas das outras, indicando similaridade interna.
+Histograma: Mostra que a dissimilaridade observada entre os grupos (valor delta observado) é menor do que a maioria dos valores gerados por permutações, reforçando a significância estatística das diferenças observadas entre os grupos.
+Portanto, a combinação desses gráficos indica que os grupos “Buique” e “Serido” têm uma diferença significativa em termos de dissimilaridade, confirmando os resultados estatísticos apresentados anteriormente.</p>
+</div>
+<div id="avaliando-as-distâncias-médias-meandist" class="section level3" number="27.6.5">
+<h3>
+<span class="header-section-number">27.6.5</span> Avaliando as distâncias médias <code>meandist</code><a class="anchor" aria-label="anchor" href="#avaliando-as-dist%C3%A2ncias-m%C3%A9dias-meandist"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb779"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="va">md</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">t_grps</span>, <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/mrpp.html">meandist</a></span><span class="op">(</span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/vegdist.html">vegdist</a></span><span class="op">(</span><span class="va">m_trab</span><span class="op">)</span>, <span class="va">grp</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">md</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">md</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">md</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">md</span>, kind<span class="op">=</span><span class="st">"histogram"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##           Buique    Serido
+## Buique 0.8245795 0.8853173
+## Serido 0.8853173 0.7960057
+## attr(,"class")
+## [1] "meandist" "matrix"  
+## attr(,"n")
+## grouping
+## Buique Serido 
+##     11     12 
+## 
+## Mean distances:
+##                  Average
+## within groups  0.8089938
+## between groups 0.8853173
+## overall        0.8488147
+## 
+## Summary statistics:
+##                          Statistic
+## MRPP A weights n        0.04611526
+## MRPP A weights n-1      0.04618495
+## MRPP A weights n(n-1)   0.04691359
+## Classification strength 0.07564585</code></pre>
+<div class="inline-figure"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-459-1.png" alt="" width="672"></div>
+<p>Podemos partir para uma Análise de Espécies Indicadoras (ISA) se as diferenças entre grupos são significativas.</p>
+</div>
+</div>
+<div id="isa" class="section level2" number="27.7">
+<h2>
+<span class="header-section-number">27.7</span> ISA<a class="anchor" aria-label="anchor" href="#isa"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>I</strong>ndicator <strong>S</strong>pecies <strong>A</strong>nalisys</p>
+<p>Ver <a href="https://cran.r-project.org/web/packages/indicspecies/vignettes/IndicatorSpeciesAnalysis.html">indicspecies</a></p>
+<div id="organizando-os-grupos" class="section level3" number="27.7.1">
+<h3>
+<span class="header-section-number">27.7.1</span> Organizando os grupos<a class="anchor" aria-label="anchor" href="#organizando-os-grupos"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb781"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://emf-creaf.github.io/indicspecies/">indicspecies</a></span><span class="op">)</span></span>
+<span><span class="co"># Grupos a priori</span></span>
+<span><span class="va">groups</span> <span class="op">&lt;-</span> <span class="va">grp</span></span>
+<span><span class="va">groups</span></span>
+<span><span class="co">#OU</span></span>
+<span><span class="va">rep</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="st">"Serido"</span>, <span class="fl">12</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="st">"Buique"</span>, <span class="fl">11</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">rep</span></span>
+<span><span class="co">#OU</span></span>
+<span><span class="va">levs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">12</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">11</span><span class="op">)</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Serido"</span>,<span class="st">"Buique"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">levs</span></span>
+<span><span class="co">#OU Grupos a posteriori</span></span>
+<span><span class="va">km</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/kmeans.html">kmeans</a></span><span class="op">(</span><span class="va">m_trab</span>, centers<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">groupskm</span> <span class="op">&lt;-</span> <span class="va">km</span><span class="op">$</span><span class="va">cluster</span></span>
+<span><span class="va">groupskm</span></span></code></pre></div>
+<pre><code>##  [1] "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido"
+##  [9] "Serido" "Serido" "Serido" "Serido" "Buique" "Buique" "Buique" "Buique"
+## [17] "Buique" "Buique" "Buique" "Buique" "Buique" "Buique" "Buique"
+##  [1] "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido"
+##  [9] "Serido" "Serido" "Serido" "Serido" "Buique" "Buique" "Buique" "Buique"
+## [17] "Buique" "Buique" "Buique" "Buique" "Buique" "Buique" "Buique"
+##  [1] Serido Serido Serido Serido Serido Serido Serido Serido Serido Serido
+## [11] Serido Serido Buique Buique Buique Buique Buique Buique Buique Buique
+## [21] Buique Buique Buique
+## Levels: Serido Buique
+## S-R-CT1 S-R-CP1 S-A-TA1 S-R-CT2 S-R-CP2 S-A-TA2 S-R-CT3 S-R-CP3 S-A-TA3 S-R-CT4 
+##       2       2       2       2       2       2       2       2       3       2 
+## S-R-CP4 S-A-TA4 B-A-MU1 B-A-GU1 B-R-PC2 B-A-MU2 B-A-GU2 B-R-PC3 B-A-MU3 B-A-GU3 
+##       2       3       2       2       2       2       2       2       3       2 
+## B-R-PC4 B-A-MU4 B-A-GU4 
+##       2       1       2</code></pre>
+<p>Usaremos a oppção <code>grupos</code></p>
+</div>
+<div id="valores-indicativos-iv" class="section level3" number="27.7.2">
+<h3>
+<span class="header-section-number">27.7.2</span> Valores indicativos (IV)<a class="anchor" aria-label="anchor" href="#valores-indicativos-iv"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb783"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="va">indval</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emf-creaf.github.io/indicspecies/reference/multipatt.html">multipatt</a></span><span class="op">(</span><span class="va">m_trab</span>, <span class="va">groups</span>,</span>
+<span>                    control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/permute/man/how.html">how</a></span><span class="op">(</span>nperm<span class="op">=</span><span class="fl">999</span><span class="op">)</span><span class="op">)</span> </span>
+<span><span class="va">indval</span></span>
+<span><span class="co"># Ordena pelo menor valor de P</span></span>
+<span><span class="va">indval</span><span class="op">$</span><span class="va">sign</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">indval</span><span class="op">$</span><span class="va">sign</span><span class="op">$</span><span class="va">p.value</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://gt.rstudio.com">"gt"</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://gt.rstudio.com/reference/gt.html">gt</a></span><span class="op">(</span><span class="va">indval</span><span class="op">$</span><span class="va">sign</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">indval</span><span class="op">$</span><span class="va">sign</span><span class="op">$</span><span class="va">p.value</span><span class="op">)</span>, <span class="op">]</span>, rownames_to_stub<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## $call
+## multipatt(x = m_trab, cluster = groups, control = how(nperm = 999))
+## 
+## $func
+## [1] "IndVal.g"
+## 
+## $cluster
+##  [1] "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido"
+##  [9] "Serido" "Serido" "Serido" "Serido" "Buique" "Buique" "Buique" "Buique"
+## [17] "Buique" "Buique" "Buique" "Buique" "Buique" "Buique" "Buique"
+## 
+## $comb
+##       Buique Serido Buique+Serido
+##  [1,]      0      1             1
+##  [2,]      0      1             1
+##  [3,]      0      1             1
+##  [4,]      0      1             1
+##  [5,]      0      1             1
+##  [6,]      0      1             1
+##  [7,]      0      1             1
+##  [8,]      0      1             1
+##  [9,]      0      1             1
+## [10,]      0      1             1
+## [11,]      0      1             1
+## [12,]      0      1             1
+## [13,]      1      0             1
+## [14,]      1      0             1
+## [15,]      1      0             1
+## [16,]      1      0             1
+## [17,]      1      0             1
+## [18,]      1      0             1
+## [19,]      1      0             1
+## [20,]      1      0             1
+## [21,]      1      0             1
+## [22,]      1      0             1
+## [23,]      1      0             1
+## 
+## $str
+##               Buique     Serido Buique+Serido
+## ap-davis  0.42640143 0.00000000     0.2948839
+## as-bimac  0.64758904 0.67000701     0.9325048
+## as-fasci  0.21963032 0.69293487     0.6593805
+## ch-bimac  0.00000000 0.64549722     0.4662524
+## ci-ocela  0.12988352 0.47623957     0.4662524
+## ci-orien  0.00000000 0.76376262     0.5516773
+## co-macro  0.00000000 0.28867513     0.2085144
+## co-heter  0.00000000 0.28867513     0.2085144
+## cr-menez  0.00000000 0.64549722     0.4662524
+## cu-lepid  0.30151134 0.00000000     0.2085144
+## cy-gilbe  0.24095141 0.17353353     0.2948839
+## ge-brasi  0.99639638 0.04897021     0.8075729
+## he-margi  0.00000000 0.40824829     0.2948839
+## ho-malab  0.10431628 0.93813189     0.7801895
+## hy-pusar  0.03735003 0.70166043     0.5516773
+## le-melan  0.30151134 0.00000000     0.2085144
+## le-piau   0.08106628 0.73563895     0.5897678
+## le-taeni  0.30151134 0.00000000     0.2085144
+## mo-costa  0.30151134 0.00000000     0.2085144
+## mo-lepid  0.00000000 0.40824829     0.2948839
+## or-nilot  0.79537250 0.39124938     0.8340577
+## pa-manag  0.60302269 0.00000000     0.4170288
+## pimel-sp  0.00000000 0.28867513     0.2085144
+## po-retic  0.50458592 0.10523083     0.4662524
+## po-vivip  0.25552602 0.71208161     0.6915641
+## pr-brevi  0.13242500 0.78981008     0.6915641
+## ps-rhomb  0.00000000 0.28867513     0.2085144
+## ps-genise 0.00000000 0.28867513     0.2085144
+## se-heter  0.35967269 0.55374829     0.6593805
+## se-piaba  0.00000000 0.28867513     0.2085144
+## se-spilo  0.00000000 0.28867513     0.2085144
+## st-noton  0.00000000 0.57735027     0.4170288
+## sy-marmo  0.00000000 0.28867513     0.2085144
+## te-chalc  0.42640143 0.00000000     0.2948839
+## tr-signa  0.15952019 0.53542606     0.5107539
+## 
+## $A
+##               Buique      Serido Buique+Serido
+## ap-davis  1.00000000 0.000000000             1
+## as-bimac  0.46130873 0.538691274             1
+## as-fasci  0.17687075 0.823129252             1
+## ch-bimac  0.00000000 1.000000000             1
+## ci-ocela  0.09278351 0.907216495             1
+## ci-orien  0.00000000 1.000000000             1
+## co-macro  0.00000000 1.000000000             1
+## co-heter  0.00000000 1.000000000             1
+## cr-menez  0.00000000 1.000000000             1
+## cu-lepid  1.00000000 0.000000000             1
+## cy-gilbe  0.63863338 0.361366623             1
+## ge-brasi  0.99280576 0.007194245             1
+## he-margi  0.00000000 1.000000000             1
+## ho-malab  0.03990025 0.960099751             1
+## hy-pusar  0.01534527 0.984654731             1
+## le-melan  1.00000000 0.000000000             1
+## le-piau   0.07228916 0.927710843             1
+## le-taeni  1.00000000 0.000000000             1
+## mo-costa  1.00000000 0.000000000             1
+## mo-lepid  0.00000000 1.000000000             1
+## or-nilot  0.63261741 0.367382592             1
+## pa-manag  1.00000000 0.000000000             1
+## pimel-sp  0.00000000 1.000000000             1
+## po-retic  0.93355883 0.066441169             1
+## po-vivip  0.23940967 0.760590325             1
+## pr-brevi  0.06430007 0.935699933             1
+## ps-rhomb  0.00000000 1.000000000             1
+## ps-genise 0.00000000 1.000000000             1
+## se-heter  0.47433628 0.525663717             1
+## se-piaba  0.00000000 1.000000000             1
+## se-spilo  0.00000000 1.000000000             1
+## st-noton  0.00000000 1.000000000             1
+## sy-marmo  0.00000000 1.000000000             1
+## te-chalc  1.00000000 0.000000000             1
+## tr-signa  0.13995680 0.860043197             1
+## 
+## $B
+##               Buique     Serido Buique+Serido
+## ap-davis  0.18181818 0.00000000    0.08695652
+## as-bimac  0.90909091 0.83333333    0.86956522
+## as-fasci  0.27272727 0.58333333    0.43478261
+## ch-bimac  0.00000000 0.41666667    0.21739130
+## ci-ocela  0.18181818 0.25000000    0.21739130
+## ci-orien  0.00000000 0.58333333    0.30434783
+## co-macro  0.00000000 0.08333333    0.04347826
+## co-heter  0.00000000 0.08333333    0.04347826
+## cr-menez  0.00000000 0.41666667    0.21739130
+## cu-lepid  0.09090909 0.00000000    0.04347826
+## cy-gilbe  0.09090909 0.08333333    0.08695652
+## ge-brasi  1.00000000 0.33333333    0.65217391
+## he-margi  0.00000000 0.16666667    0.08695652
+## ho-malab  0.27272727 0.91666667    0.60869565
+## hy-pusar  0.09090909 0.50000000    0.30434783
+## le-melan  0.09090909 0.00000000    0.04347826
+## le-piau   0.09090909 0.58333333    0.34782609
+## le-taeni  0.09090909 0.00000000    0.04347826
+## mo-costa  0.09090909 0.00000000    0.04347826
+## mo-lepid  0.00000000 0.16666667    0.08695652
+## or-nilot  1.00000000 0.41666667    0.69565217
+## pa-manag  0.36363636 0.00000000    0.17391304
+## pimel-sp  0.00000000 0.08333333    0.04347826
+## po-retic  0.27272727 0.16666667    0.21739130
+## po-vivip  0.27272727 0.66666667    0.47826087
+## pr-brevi  0.27272727 0.66666667    0.47826087
+## ps-rhomb  0.00000000 0.08333333    0.04347826
+## ps-genise 0.00000000 0.08333333    0.04347826
+## se-heter  0.27272727 0.58333333    0.43478261
+## se-piaba  0.00000000 0.08333333    0.04347826
+## se-spilo  0.00000000 0.08333333    0.04347826
+## st-noton  0.00000000 0.33333333    0.17391304
+## sy-marmo  0.00000000 0.08333333    0.04347826
+## te-chalc  0.18181818 0.00000000    0.08695652
+## tr-signa  0.18181818 0.33333333    0.26086957
+## 
+## $sign
+##           s.Buique s.Serido index      stat p.value
+## ap-davis         1        0     1 0.4264014   0.219
+## as-bimac         1        1     3 0.9325048      NA
+## as-fasci         0        1     2 0.6929349   0.128
+## ch-bimac         0        1     2 0.6454972   0.036
+## ci-ocela         0        1     2 0.4762396   0.314
+## ci-orien         0        1     2 0.7637626   0.006
+## co-macro         0        1     2 0.2886751   1.000
+## co-heter         0        1     2 0.2886751   1.000
+## cr-menez         0        1     2 0.6454972   0.034
+## cu-lepid         1        0     1 0.3015113   0.478
+## cy-gilbe         1        1     3 0.2948839      NA
+## ge-brasi         1        0     1 0.9963964   0.001
+## he-margi         0        1     2 0.4082483   0.495
+## ho-malab         0        1     2 0.9381319   0.002
+## hy-pusar         0        1     2 0.7016604   0.023
+## le-melan         1        0     1 0.3015113   0.487
+## le-piau          0        1     2 0.7356389   0.013
+## le-taeni         1        0     1 0.3015113   0.487
+## mo-costa         1        0     1 0.3015113   0.478
+## mo-lepid         0        1     2 0.4082483   0.465
+## or-nilot         1        1     3 0.8340577      NA
+## pa-manag         1        0     1 0.6030227   0.033
+## pimel-sp         0        1     2 0.2886751   1.000
+## po-retic         1        0     1 0.5045859   0.339
+## po-vivip         0        1     2 0.7120816   0.094
+## pr-brevi         0        1     2 0.7898101   0.034
+## ps-rhomb         0        1     2 0.2886751   1.000
+## ps-genise        0        1     2 0.2886751   1.000
+## se-heter         1        1     3 0.6593805      NA
+## se-piaba         0        1     2 0.2886751   1.000
+## se-spilo         0        1     2 0.2886751   1.000
+## st-noton         0        1     2 0.5773503   0.088
+## sy-marmo         0        1     2 0.2886751   1.000
+## te-chalc         1        0     1 0.4264014   0.219
+## tr-signa         0        1     2 0.5354261   0.384
+## 
+## attr(,"class")
+## [1] "multipatt"
+##           s.Buique s.Serido index      stat p.value
+## ge-brasi         1        0     1 0.9963964   0.001
+## ho-malab         0        1     2 0.9381319   0.002
+## ci-orien         0        1     2 0.7637626   0.006
+## le-piau          0        1     2 0.7356389   0.013
+## hy-pusar         0        1     2 0.7016604   0.023
+## pa-manag         1        0     1 0.6030227   0.033
+## cr-menez         0        1     2 0.6454972   0.034
+## pr-brevi         0        1     2 0.7898101   0.034
+## ch-bimac         0        1     2 0.6454972   0.036
+## st-noton         0        1     2 0.5773503   0.088
+## po-vivip         0        1     2 0.7120816   0.094
+## as-fasci         0        1     2 0.6929349   0.128
+## ap-davis         1        0     1 0.4264014   0.219
+## te-chalc         1        0     1 0.4264014   0.219
+## ci-ocela         0        1     2 0.4762396   0.314
+## po-retic         1        0     1 0.5045859   0.339
+## tr-signa         0        1     2 0.5354261   0.384
+## mo-lepid         0        1     2 0.4082483   0.465
+## cu-lepid         1        0     1 0.3015113   0.478
+## mo-costa         1        0     1 0.3015113   0.478
+## le-melan         1        0     1 0.3015113   0.487
+## le-taeni         1        0     1 0.3015113   0.487
+## he-margi         0        1     2 0.4082483   0.495
+## co-macro         0        1     2 0.2886751   1.000
+## co-heter         0        1     2 0.2886751   1.000
+## pimel-sp         0        1     2 0.2886751   1.000
+## ps-rhomb         0        1     2 0.2886751   1.000
+## ps-genise        0        1     2 0.2886751   1.000
+## se-piaba         0        1     2 0.2886751   1.000
+## se-spilo         0        1     2 0.2886751   1.000
+## sy-marmo         0        1     2 0.2886751   1.000
+## as-bimac         1        1     3 0.9325048      NA
+## cy-gilbe         1        1     3 0.2948839      NA
+## or-nilot         1        1     3 0.8340577      NA
+## se-heter         1        1     3 0.6593805      NA</code></pre>
+<div id="ormactvqqs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ormactvqqs table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ormactvqqs thead, #ormactvqqs tbody, #ormactvqqs tfoot, #ormactvqqs tr, #ormactvqqs td, #ormactvqqs th {
+  border-style: none;
+}
+
+#ormactvqqs p {
+  margin: 0;
+  padding: 0;
+}
+
+#ormactvqqs .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ormactvqqs .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ormactvqqs .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ormactvqqs .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ormactvqqs .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ormactvqqs .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ormactvqqs .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ormactvqqs .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ormactvqqs .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ormactvqqs .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ormactvqqs .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ormactvqqs .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ormactvqqs .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ormactvqqs .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ormactvqqs .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ormactvqqs .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ormactvqqs .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ormactvqqs .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ormactvqqs .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ormactvqqs .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ormactvqqs .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ormactvqqs .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ormactvqqs .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ormactvqqs .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ormactvqqs .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ormactvqqs .gt_left {
+  text-align: left;
+}
+
+#ormactvqqs .gt_center {
+  text-align: center;
+}
+
+#ormactvqqs .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ormactvqqs .gt_font_normal {
+  font-weight: normal;
+}
+
+#ormactvqqs .gt_font_bold {
+  font-weight: bold;
+}
+
+#ormactvqqs .gt_font_italic {
+  font-style: italic;
+}
+
+#ormactvqqs .gt_super {
+  font-size: 65%;
+}
+
+#ormactvqqs .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ormactvqqs .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ormactvqqs .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ormactvqqs .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ormactvqqs .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ormactvqqs .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ormactvqqs .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ormactvqqs .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ormactvqqs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<div class="inline-table"><table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings">
+<th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" scope="col" id="a::stub"></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="s.Buique">s.Buique</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="s.Serido">s.Serido</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="index">index</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="stat">stat</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" scope="col" id="p.value">p.value</th>
+    </tr></thead>
+<tbody class="gt_table_body">
+<tr>
+<th id="stub_1_1" scope="row" class="gt_row gt_left gt_stub">ge-brasi</th>
+<td headers="stub_1_1 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_1 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_1 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_1 stat" class="gt_row gt_right">0.9963964</td>
+<td headers="stub_1_1 p.value" class="gt_row gt_right">0.001</td>
+</tr>
+<tr>
+<th id="stub_1_2" scope="row" class="gt_row gt_left gt_stub">ho-malab</th>
+<td headers="stub_1_2 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_2 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_2 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_2 stat" class="gt_row gt_right">0.9381319</td>
+<td headers="stub_1_2 p.value" class="gt_row gt_right">0.002</td>
+</tr>
+<tr>
+<th id="stub_1_3" scope="row" class="gt_row gt_left gt_stub">ci-orien</th>
+<td headers="stub_1_3 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_3 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_3 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_3 stat" class="gt_row gt_right">0.7637626</td>
+<td headers="stub_1_3 p.value" class="gt_row gt_right">0.006</td>
+</tr>
+<tr>
+<th id="stub_1_4" scope="row" class="gt_row gt_left gt_stub">le-piau</th>
+<td headers="stub_1_4 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_4 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_4 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_4 stat" class="gt_row gt_right">0.7356389</td>
+<td headers="stub_1_4 p.value" class="gt_row gt_right">0.013</td>
+</tr>
+<tr>
+<th id="stub_1_5" scope="row" class="gt_row gt_left gt_stub">hy-pusar</th>
+<td headers="stub_1_5 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_5 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_5 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_5 stat" class="gt_row gt_right">0.7016604</td>
+<td headers="stub_1_5 p.value" class="gt_row gt_right">0.023</td>
+</tr>
+<tr>
+<th id="stub_1_6" scope="row" class="gt_row gt_left gt_stub">pa-manag</th>
+<td headers="stub_1_6 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_6 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_6 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_6 stat" class="gt_row gt_right">0.6030227</td>
+<td headers="stub_1_6 p.value" class="gt_row gt_right">0.033</td>
+</tr>
+<tr>
+<th id="stub_1_7" scope="row" class="gt_row gt_left gt_stub">cr-menez</th>
+<td headers="stub_1_7 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_7 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_7 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_7 stat" class="gt_row gt_right">0.6454972</td>
+<td headers="stub_1_7 p.value" class="gt_row gt_right">0.034</td>
+</tr>
+<tr>
+<th id="stub_1_8" scope="row" class="gt_row gt_left gt_stub">pr-brevi</th>
+<td headers="stub_1_8 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_8 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_8 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_8 stat" class="gt_row gt_right">0.7898101</td>
+<td headers="stub_1_8 p.value" class="gt_row gt_right">0.034</td>
+</tr>
+<tr>
+<th id="stub_1_9" scope="row" class="gt_row gt_left gt_stub">ch-bimac</th>
+<td headers="stub_1_9 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_9 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_9 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_9 stat" class="gt_row gt_right">0.6454972</td>
+<td headers="stub_1_9 p.value" class="gt_row gt_right">0.036</td>
+</tr>
+<tr>
+<th id="stub_1_10" scope="row" class="gt_row gt_left gt_stub">st-noton</th>
+<td headers="stub_1_10 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_10 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_10 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_10 stat" class="gt_row gt_right">0.5773503</td>
+<td headers="stub_1_10 p.value" class="gt_row gt_right">0.088</td>
+</tr>
+<tr>
+<th id="stub_1_11" scope="row" class="gt_row gt_left gt_stub">po-vivip</th>
+<td headers="stub_1_11 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_11 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_11 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_11 stat" class="gt_row gt_right">0.7120816</td>
+<td headers="stub_1_11 p.value" class="gt_row gt_right">0.094</td>
+</tr>
+<tr>
+<th id="stub_1_12" scope="row" class="gt_row gt_left gt_stub">as-fasci</th>
+<td headers="stub_1_12 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_12 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_12 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_12 stat" class="gt_row gt_right">0.6929349</td>
+<td headers="stub_1_12 p.value" class="gt_row gt_right">0.128</td>
+</tr>
+<tr>
+<th id="stub_1_13" scope="row" class="gt_row gt_left gt_stub">ap-davis</th>
+<td headers="stub_1_13 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_13 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_13 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_13 stat" class="gt_row gt_right">0.4264014</td>
+<td headers="stub_1_13 p.value" class="gt_row gt_right">0.219</td>
+</tr>
+<tr>
+<th id="stub_1_14" scope="row" class="gt_row gt_left gt_stub">te-chalc</th>
+<td headers="stub_1_14 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_14 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_14 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_14 stat" class="gt_row gt_right">0.4264014</td>
+<td headers="stub_1_14 p.value" class="gt_row gt_right">0.219</td>
+</tr>
+<tr>
+<th id="stub_1_15" scope="row" class="gt_row gt_left gt_stub">ci-ocela</th>
+<td headers="stub_1_15 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_15 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_15 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_15 stat" class="gt_row gt_right">0.4762396</td>
+<td headers="stub_1_15 p.value" class="gt_row gt_right">0.314</td>
+</tr>
+<tr>
+<th id="stub_1_16" scope="row" class="gt_row gt_left gt_stub">po-retic</th>
+<td headers="stub_1_16 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_16 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_16 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_16 stat" class="gt_row gt_right">0.5045859</td>
+<td headers="stub_1_16 p.value" class="gt_row gt_right">0.339</td>
+</tr>
+<tr>
+<th id="stub_1_17" scope="row" class="gt_row gt_left gt_stub">tr-signa</th>
+<td headers="stub_1_17 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_17 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_17 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_17 stat" class="gt_row gt_right">0.5354261</td>
+<td headers="stub_1_17 p.value" class="gt_row gt_right">0.384</td>
+</tr>
+<tr>
+<th id="stub_1_18" scope="row" class="gt_row gt_left gt_stub">mo-lepid</th>
+<td headers="stub_1_18 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_18 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_18 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_18 stat" class="gt_row gt_right">0.4082483</td>
+<td headers="stub_1_18 p.value" class="gt_row gt_right">0.465</td>
+</tr>
+<tr>
+<th id="stub_1_19" scope="row" class="gt_row gt_left gt_stub">cu-lepid</th>
+<td headers="stub_1_19 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_19 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_19 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_19 stat" class="gt_row gt_right">0.3015113</td>
+<td headers="stub_1_19 p.value" class="gt_row gt_right">0.478</td>
+</tr>
+<tr>
+<th id="stub_1_20" scope="row" class="gt_row gt_left gt_stub">mo-costa</th>
+<td headers="stub_1_20 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_20 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_20 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_20 stat" class="gt_row gt_right">0.3015113</td>
+<td headers="stub_1_20 p.value" class="gt_row gt_right">0.478</td>
+</tr>
+<tr>
+<th id="stub_1_21" scope="row" class="gt_row gt_left gt_stub">le-melan</th>
+<td headers="stub_1_21 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_21 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_21 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_21 stat" class="gt_row gt_right">0.3015113</td>
+<td headers="stub_1_21 p.value" class="gt_row gt_right">0.487</td>
+</tr>
+<tr>
+<th id="stub_1_22" scope="row" class="gt_row gt_left gt_stub">le-taeni</th>
+<td headers="stub_1_22 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_22 s.Serido" class="gt_row gt_right">0</td>
+<td headers="stub_1_22 index" class="gt_row gt_right">1</td>
+<td headers="stub_1_22 stat" class="gt_row gt_right">0.3015113</td>
+<td headers="stub_1_22 p.value" class="gt_row gt_right">0.487</td>
+</tr>
+<tr>
+<th id="stub_1_23" scope="row" class="gt_row gt_left gt_stub">he-margi</th>
+<td headers="stub_1_23 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_23 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_23 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_23 stat" class="gt_row gt_right">0.4082483</td>
+<td headers="stub_1_23 p.value" class="gt_row gt_right">0.495</td>
+</tr>
+<tr>
+<th id="stub_1_24" scope="row" class="gt_row gt_left gt_stub">co-macro</th>
+<td headers="stub_1_24 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_24 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_24 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_24 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_24 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_25" scope="row" class="gt_row gt_left gt_stub">co-heter</th>
+<td headers="stub_1_25 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_25 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_25 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_25 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_25 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_26" scope="row" class="gt_row gt_left gt_stub">pimel-sp</th>
+<td headers="stub_1_26 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_26 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_26 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_26 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_26 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_27" scope="row" class="gt_row gt_left gt_stub">ps-rhomb</th>
+<td headers="stub_1_27 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_27 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_27 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_27 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_27 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_28" scope="row" class="gt_row gt_left gt_stub">ps-genise</th>
+<td headers="stub_1_28 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_28 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_28 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_28 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_28 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_29" scope="row" class="gt_row gt_left gt_stub">se-piaba</th>
+<td headers="stub_1_29 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_29 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_29 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_29 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_29 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_30" scope="row" class="gt_row gt_left gt_stub">se-spilo</th>
+<td headers="stub_1_30 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_30 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_30 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_30 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_30 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_31" scope="row" class="gt_row gt_left gt_stub">sy-marmo</th>
+<td headers="stub_1_31 s.Buique" class="gt_row gt_right">0</td>
+<td headers="stub_1_31 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_31 index" class="gt_row gt_right">2</td>
+<td headers="stub_1_31 stat" class="gt_row gt_right">0.2886751</td>
+<td headers="stub_1_31 p.value" class="gt_row gt_right">1.000</td>
+</tr>
+<tr>
+<th id="stub_1_32" scope="row" class="gt_row gt_left gt_stub">as-bimac</th>
+<td headers="stub_1_32 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_32 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_32 index" class="gt_row gt_right">3</td>
+<td headers="stub_1_32 stat" class="gt_row gt_right">0.9325048</td>
+<td headers="stub_1_32 p.value" class="gt_row gt_right">NA</td>
+</tr>
+<tr>
+<th id="stub_1_33" scope="row" class="gt_row gt_left gt_stub">cy-gilbe</th>
+<td headers="stub_1_33 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_33 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_33 index" class="gt_row gt_right">3</td>
+<td headers="stub_1_33 stat" class="gt_row gt_right">0.2948839</td>
+<td headers="stub_1_33 p.value" class="gt_row gt_right">NA</td>
+</tr>
+<tr>
+<th id="stub_1_34" scope="row" class="gt_row gt_left gt_stub">or-nilot</th>
+<td headers="stub_1_34 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_34 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_34 index" class="gt_row gt_right">3</td>
+<td headers="stub_1_34 stat" class="gt_row gt_right">0.8340577</td>
+<td headers="stub_1_34 p.value" class="gt_row gt_right">NA</td>
+</tr>
+<tr>
+<th id="stub_1_35" scope="row" class="gt_row gt_left gt_stub">se-heter</th>
+<td headers="stub_1_35 s.Buique" class="gt_row gt_right">1</td>
+<td headers="stub_1_35 s.Serido" class="gt_row gt_right">1</td>
+<td headers="stub_1_35 index" class="gt_row gt_right">3</td>
+<td headers="stub_1_35 stat" class="gt_row gt_right">0.6593805</td>
+<td headers="stub_1_35 p.value" class="gt_row gt_right">NA</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div id="multi-level-pattern-analysis" class="section level3" number="27.7.3">
+<h3>
+<span class="header-section-number">27.7.3</span> Multi-level Pattern Analysis<a class="anchor" aria-label="anchor" href="#multi-level-pattern-analysis"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb785"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">indval</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">indval</span>, indvalcomp<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">indval</span>, alpha<span class="op">=</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">pa</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">m_trab</span><span class="op">&gt;</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span><span class="op">)</span></span>
+<span><span class="va">phi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emf-creaf.github.io/indicspecies/reference/multipatt.html">multipatt</a></span><span class="op">(</span><span class="va">pa</span>, <span class="va">groups</span>, func <span class="op">=</span> <span class="st">"r"</span>, </span>
+<span>                 control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/permute/man/how.html">how</a></span><span class="op">(</span>nperm<span class="op">=</span><span class="fl">999</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">phi</span></span>
+<span><span class="va">phi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://emf-creaf.github.io/indicspecies/reference/multipatt.html">multipatt</a></span><span class="op">(</span><span class="va">pa</span>, <span class="va">groups</span>, func <span class="op">=</span> <span class="st">"r.g"</span>, </span>
+<span>                 control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/permute/man/how.html">how</a></span><span class="op">(</span>nperm<span class="op">=</span><span class="fl">999</span><span class="op">)</span><span class="op">)</span> </span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">phi</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">phi</span><span class="op">$</span><span class="va">str</span><span class="op">)</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">indval</span><span class="op">$</span><span class="va">str</span><span class="op">)</span>,<span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##  Multilevel pattern analysis
+##  ---------------------------
+## 
+##  Association function: IndVal.g
+##  Significance level (alpha): 0.05
+## 
+##  Total number of species: 35
+##  Selected number of species: 9 
+##  Number of species associated to 1 group: 9 
+## 
+##  List of species associated to each combination: 
+## 
+##  Group Buique  #sps.  2 
+##           stat p.value    
+## ge-brasi 0.996   0.001 ***
+## pa-manag 0.603   0.033 *  
+## 
+##  Group Serido  #sps.  7 
+##           stat p.value   
+## ho-malab 0.938   0.002 **
+## pr-brevi 0.790   0.034 * 
+## ci-orien 0.764   0.006 **
+## le-piau  0.736   0.013 * 
+## hy-pusar 0.702   0.023 * 
+## ch-bimac 0.645   0.036 * 
+## cr-menez 0.645   0.034 * 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+## 
+##  Multilevel pattern analysis
+##  ---------------------------
+## 
+##  Association function: IndVal.g
+##  Significance level (alpha): 0.05
+## 
+##  Total number of species: 35
+##  Selected number of species: 9 
+##  Number of species associated to 1 group: 9 
+## 
+##  List of species associated to each combination: 
+## 
+##  Group Buique  #sps.  2 
+##               A      B  stat p.value    
+## ge-brasi 0.9928 1.0000 0.996   0.001 ***
+## pa-manag 1.0000 0.3636 0.603   0.033 *  
+## 
+##  Group Serido  #sps.  7 
+##               A      B  stat p.value   
+## ho-malab 0.9601 0.9167 0.938   0.002 **
+## pr-brevi 0.9357 0.6667 0.790   0.034 * 
+## ci-orien 1.0000 0.5833 0.764   0.006 **
+## le-piau  0.9277 0.5833 0.736   0.013 * 
+## hy-pusar 0.9847 0.5000 0.702   0.023 * 
+## ch-bimac 1.0000 0.4167 0.645   0.036 * 
+## cr-menez 1.0000 0.4167 0.645   0.034 * 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+## 
+##  Multilevel pattern analysis
+##  ---------------------------
+## 
+##  Association function: IndVal.g
+##  Significance level (alpha): 1
+## 
+##  Total number of species: 35
+##  Selected number of species: 31 
+##  Number of species associated to 1 group: 31 
+## 
+##  List of species associated to each combination: 
+## 
+##  Group Buique  #sps.  9 
+##           stat p.value    
+## ge-brasi 0.996   0.001 ***
+## pa-manag 0.603   0.033 *  
+## po-retic 0.505   0.339    
+## ap-davis 0.426   0.219    
+## te-chalc 0.426   0.219    
+## cu-lepid 0.302   0.478    
+## le-melan 0.302   0.487    
+## le-taeni 0.302   0.487    
+## mo-costa 0.302   0.478    
+## 
+##  Group Serido  #sps.  22 
+##            stat p.value   
+## ho-malab  0.938   0.002 **
+## pr-brevi  0.790   0.034 * 
+## ci-orien  0.764   0.006 **
+## le-piau   0.736   0.013 * 
+## po-vivip  0.712   0.094 . 
+## hy-pusar  0.702   0.023 * 
+## as-fasci  0.693   0.128   
+## ch-bimac  0.645   0.036 * 
+## cr-menez  0.645   0.034 * 
+## st-noton  0.577   0.088 . 
+## tr-signa  0.535   0.384   
+## ci-ocela  0.476   0.314   
+## he-margi  0.408   0.495   
+## mo-lepid  0.408   0.465   
+## co-macro  0.289   1.000   
+## co-heter  0.289   1.000   
+## pimel-sp  0.289   1.000   
+## ps-rhomb  0.289   1.000   
+## ps-genise 0.289   1.000   
+## se-piaba  0.289   1.000   
+## se-spilo  0.289   1.000   
+## sy-marmo  0.289   1.000   
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+## $call
+## multipatt(x = pa, cluster = groups, func = "r", control = how(nperm = 999))
+## 
+## $func
+## [1] "r"
+## 
+## $cluster
+##  [1] "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido" "Serido"
+##  [9] "Serido" "Serido" "Serido" "Serido" "Buique" "Buique" "Buique" "Buique"
+## [17] "Buique" "Buique" "Buique" "Buique" "Buique" "Buique" "Buique"
+## 
+## $comb
+##       Buique Serido
+##  [1,]      0      1
+##  [2,]      0      1
+##  [3,]      0      1
+##  [4,]      0      1
+##  [5,]      0      1
+##  [6,]      0      1
+##  [7,]      0      1
+##  [8,]      0      1
+##  [9,]      0      1
+## [10,]      0      1
+## [11,]      0      1
+## [12,]      0      1
+## [13,]      1      0
+## [14,]      1      0
+## [15,]      1      0
+## [16,]      1      0
+## [17,]      1      0
+## [18,]      1      0
+## [19,]      1      0
+## [20,]      1      0
+## [21,]      1      0
+## [22,]      1      0
+## [23,]      1      0
+## 
+## $str
+##                Buique      Serido
+## ap-davis   0.32232919 -0.32232919
+## as-bimac   0.11236664 -0.11236664
+## as-fasci  -0.31298622  0.31298622
+## ch-bimac  -0.50460839  0.50460839
+## ci-ocela  -0.08257228  0.08257228
+## ci-orien  -0.63327851  0.63327851
+## co-macro  -0.20412415  0.20412415
+## co-heter  -0.20412415  0.20412415
+## cr-menez  -0.50460839  0.50460839
+## cu-lepid   0.22268089 -0.22268089
+## cy-gilbe   0.01343038 -0.01343038
+## ge-brasi   0.69920590 -0.69920590
+## he-margi  -0.29546842  0.29546842
+## ho-malab  -0.65909298  0.65909298
+## hy-pusar  -0.44411739  0.44411739
+## le-melan   0.22268089 -0.22268089
+## le-piau   -0.51645890  0.51645890
+## le-taeni   0.22268089 -0.22268089
+## mo-costa   0.22268089 -0.22268089
+## mo-lepid  -0.29546842  0.29546842
+## or-nilot   0.63327851 -0.63327851
+## pa-manag   0.47923384 -0.47923384
+## pimel-sp  -0.20412415  0.20412415
+## po-retic   0.12844577 -0.12844577
+## po-vivip  -0.39393939  0.39393939
+## pr-brevi  -0.39393939  0.39393939
+## ps-rhomb  -0.20412415  0.20412415
+## ps-genise -0.20412415  0.20412415
+## se-heter  -0.31298622  0.31298622
+## se-piaba  -0.20412415  0.20412415
+## se-spilo  -0.20412415  0.20412415
+## st-noton  -0.43929769  0.43929769
+## sy-marmo  -0.20412415  0.20412415
+## te-chalc   0.32232919 -0.32232919
+## tr-signa  -0.17236256  0.17236256
+## 
+## $A
+## NULL
+## 
+## $B
+## NULL
+## 
+## $sign
+##           s.Buique s.Serido index       stat p.value
+## ap-davis         1        0     1 0.32232919   0.219
+## as-bimac         1        0     1 0.11236664   1.000
+## as-fasci         0        1     2 0.31298622   0.209
+## ch-bimac         0        1     2 0.50460839   0.036
+## ci-ocela         0        1     2 0.08257228   1.000
+## ci-orien         0        1     2 0.63327851   0.006
+## co-macro         0        1     2 0.20412415   1.000
+## co-heter         0        1     2 0.20412415   1.000
+## cr-menez         0        1     2 0.50460839   0.034
+## cu-lepid         1        0     1 0.22268089   0.478
+## cy-gilbe         1        0     1 0.01343038   1.000
+## ge-brasi         1        0     1 0.69920590   0.001
+## he-margi         0        1     2 0.29546842   0.495
+## ho-malab         0        1     2 0.65909298   0.002
+## hy-pusar         0        1     2 0.44411739   0.072
+## le-melan         1        0     1 0.22268089   0.487
+## le-piau          0        1     2 0.51645890   0.025
+## le-taeni         1        0     1 0.22268089   0.487
+## mo-costa         1        0     1 0.22268089   0.478
+## mo-lepid         0        1     2 0.29546842   0.465
+## or-nilot         1        0     1 0.63327851   0.005
+## pa-manag         1        0     1 0.47923384   0.033
+## pimel-sp         0        1     2 0.20412415   1.000
+## po-retic         1        0     1 0.12844577   0.655
+## po-vivip         0        1     2 0.39393939   0.098
+## pr-brevi         0        1     2 0.39393939   0.102
+## ps-rhomb         0        1     2 0.20412415   1.000
+## ps-genise        0        1     2 0.20412415   1.000
+## se-heter         0        1     2 0.31298622   0.214
+## se-piaba         0        1     2 0.20412415   1.000
+## se-spilo         0        1     2 0.20412415   1.000
+## st-noton         0        1     2 0.43929769   0.088
+## sy-marmo         0        1     2 0.20412415   1.000
+## te-chalc         1        0     1 0.32232919   0.219
+## tr-signa         0        1     2 0.17236256   0.649
+## 
+## attr(,"class")
+## [1] "multipatt"
+## 
+##  Multilevel pattern analysis
+##  ---------------------------
+## 
+##  Association function: r.g
+##  Significance level (alpha): 0.05
+## 
+##  Total number of species: 35
+##  Selected number of species: 8 
+##  Number of species associated to 1 group: 8 
+## 
+##  List of species associated to each combination: 
+## 
+##  Group Buique  #sps.  3 
+##           stat p.value   
+## ge-brasi 0.707   0.003 **
+## or-nilot 0.642   0.007 **
+## pa-manag 0.471   0.036 * 
+## 
+##  Group Serido  #sps.  5 
+##           stat p.value   
+## ho-malab 0.656   0.003 **
+## ci-orien 0.642   0.008 **
+## le-piau  0.521   0.035 * 
+## ch-bimac 0.513   0.044 * 
+## cr-menez 0.513   0.037 * 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+##          Buique Serido
+## ap-davis  0.316 -0.316
+## as-bimac  0.113 -0.113
+## as-fasci -0.314  0.314
+## ch-bimac -0.513  0.513
+## ci-ocela -0.083  0.083
+## ci-orien -0.642  0.642
+##          Buique Serido Buique+Serido
+## ap-davis  0.426  0.000         0.295
+## as-bimac  0.648  0.670         0.933
+## as-fasci  0.220  0.693         0.659
+## ch-bimac  0.000  0.645         0.466
+## ci-ocela  0.130  0.476         0.466
+## ci-orien  0.000  0.764         0.552</code></pre>
+<p>Outras funções podem ser usadas para estimar e testar a associação entre espécies e grupos de Unidades Amostrais, mas estas funções estão além do interesse desse livro. Mais importante, é que quarto Índices de Associações (IA) são possíveis no pacote <code>indicspecies</code> (<code>func=</code>)(CITA):</p>
+<ul>
+<li>
+<code>IndVal</code>: o Valor Indicativo (IV), originalmente proposto por (CITA),<br>
+</li>
+<li>
+<code>IndVal.g</code>: uma extensão do IV (CITA), que é usada como padrão (<code>default</code>) pela função <code>multipatt</code> (CITA),<br>
+</li>
+<li>
+<code>r</code> e,<br>
+</li>
+<li><code>r.g.</code></li>
+</ul>
+<p>O Índice de Associação escolhido na Análise de Espécies Indicadoras deve ser reportado na metodologia quando o trabalho é publicado. Para ver mais detalhes e exemplos desses IA’s <code>?indicspecies</code> e <code><a href="https://emf-creaf.github.io/indicspecies/reference/multipatt.html">?multipatt</a></code>.</p>
+<p>Até o momento temos usado o IA padrão, <code>IndVal.g</code>.</p>
+<p>**If the association index used in multipatt() is func = “IndVal” or func = “IndVal.g”, one can also inspect the indicator value components when displaying the results. Indeed, the indicator value index is the product of two components, called ‘A’ and ‘B’ (Dufrêne and Legendre 1997; De Cáceres and Legendre 2009):</p>
+<p>Component ‘A’ is sample estimate of the probability that the surveyed site belongs to the target site group given the fact that the species has been found. This conditional probability is called the specificity or positive predictive value of the species as indicator of the site group.
+Component ‘B’ is sample estimate of the probability of finding the species in sites belonging to the site group. This second conditional probability is called the fidelity or sensitivity of the species as indicator of the target site group.**</p>
+<p><strong>This gives us additional information about why species can be used as indicators. For example, ‘Ludads’ is a good indicator of Group 1 because it occurs in sites belonging to this group only (i.e., A = 1.0000), although not all sites belonging to Group 1 include the species (i.e., B = 0.8235). In contrast, ‘Pancam’ can be used to indicate Group 3 because it appears in all sites belonging to this group (i.e., B = 1.0000) and it is largely (but not completely) restricted to it (i.e., A = 0.8278).</strong></p>
+<p><a href="https://cran.r-project.org/web/packages/indicspecies/vignettes/IndicatorSpeciesAnalysis.html" class="uri">https://cran.r-project.org/web/packages/indicspecies/vignettes/IndicatorSpeciesAnalysis.html</a></p>
+</div>
+</div>
+<div id="anosim-e-simper" class="section level2" number="27.8">
+<h2>
+<span class="header-section-number">27.8</span> ANOSIM e SIMPER<a class="anchor" aria-label="anchor" href="#anosim-e-simper"><i class="fas fa-link"></i></a>
+</h2>
+<p>SIMPER (“<strong>SIM</strong>ilarity <strong>PER</strong>rcentages)</p>
+<div class="sourceCode" id="cb787"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="va">dist</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/vegdist.html">vegdist</a></span><span class="op">(</span><span class="va">m_trab</span><span class="op">)</span></span>
+<span><span class="va">ano</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">t_grps</span>, <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/anosim.html">anosim</a></span><span class="op">(</span><span class="va">dist</span>, <span class="va">grp</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">ano</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">ano</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">ano</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">sim_total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">t_grps</span>, <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/simper.html">simper</a></span><span class="op">(</span><span class="va">m_trab</span>, permutations <span class="op">=</span> <span class="fl">999</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sim_total</span></span>
+<span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html">with</a></span><span class="op">(</span><span class="va">t_grps</span>, <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/simper.html">simper</a></span><span class="op">(</span><span class="va">m_trab</span>, <span class="va">grp</span>, permutations <span class="op">=</span> <span class="fl">999</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">sim</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">sim</span>, ordered <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+## Call:
+## anosim(x = dist, grouping = grp) 
+## Dissimilarity: bray 
+## 
+## ANOSIM statistic R: 0.3022 
+##       Significance: 0.002 
+## 
+## Permutation: free
+## Number of permutations: 999
+## 
+## 
+## Call:
+## anosim(x = dist, grouping = grp) 
+## Dissimilarity: bray 
+## 
+## ANOSIM statistic R: 0.3022 
+##       Significance: 0.002 
+## 
+## Permutation: free
+## Number of permutations: 999
+## 
+## Upper quantiles of permutations (null model):
+##    90%    95%  97.5%    99% 
+## 0.0879 0.1142 0.1417 0.1772 
+## 
+## Dissimilarity ranks between and within classes:
+##         0% 25%   50%   75% 100%   N
+## Between  6  78 154.5 209.5  248 132
+## Buique   2  60 115.0 158.5  228  55
+## Serido   1  38  94.0 157.5  241  66
+## 
+## cumulative contributions of most influential species:
+## 
+## $total
+##  as-bimac  ge-brasi  po-vivip  ch-bimac  or-nilot  pa-manag  se-heter 
+## 0.2023113 0.3166006 0.4155793 0.5132010 0.6057372 0.6948231 0.7349352 
+## 
+## cumulative contributions of most influential species:
+## 
+## $Serido_Buique
+##  as-bimac  ge-brasi  pa-manag  po-vivip  ch-bimac  or-nilot 
+## 0.1903761 0.3214618 0.4192176 0.5159272 0.6104916 0.7026686 
+## 
+## 
+## Contrast: Serido_Buique 
+## 
+##             average        sd     ratio       ava       avb cumsum     p   
+## as-bimac    0.16854   0.15123   1.11450 106.58000  91.27000  0.190 0.634   
+## ge-brasi    0.11605   0.15749   0.73690   0.67000  92.00000  0.322 0.004 **
+## pa-manag    0.08654   0.14784   0.58540   0.00000  50.27000  0.419 0.044 * 
+## po-vivip    0.08562   0.10015   0.85490  63.25000  19.91000  0.516 0.257   
+## ch-bimac    0.08372   0.14759   0.56720  58.75000   0.00000  0.611 0.289   
+## or-nilot    0.08161   0.10024   0.81410  27.08000  46.64000  0.703 0.156   
+## se-heter    0.03378   0.04825   0.70000  13.50000  12.18000  0.741 0.521   
+## te-chalc    0.02516   0.06544   0.38450   0.00000  12.18000  0.769 0.121   
+## cy-gilbe    0.02430   0.07348   0.33070   4.17000   7.36000  0.797 0.366   
+## tr-signa    0.02428   0.05666   0.42860  15.08000   2.45000  0.824 0.756   
+## po-retic    0.02355   0.05185   0.45410   2.08000  29.27000  0.851 0.234   
+## pr-brevi    0.02129   0.03600   0.59130  21.17000   1.45000  0.875 0.755   
+## ci-orien    0.01908   0.03370   0.56610  11.92000   0.00000  0.896 0.190   
+## ci-ocela    0.01690   0.04108   0.41140   5.33000   0.55000  0.915 0.491   
+## st-noton    0.01612   0.03247   0.49660  17.08000   0.00000  0.934 0.525   
+## as-fasci    0.01507   0.02321   0.64920  11.00000   2.36000  0.951 0.506   
+## ho-malab    0.01222   0.01219   1.00260   8.75000   0.36000  0.964 0.007 **
+## se-piaba    0.00678   0.02344   0.28910   5.67000   0.00000  0.972 0.746   
+## hy-pusar    0.00655   0.01194   0.54850   5.83000   0.09000  0.980 0.393   
+## ap-davis    0.00426   0.01123   0.37940   0.00000   2.45000  0.984 0.124   
+## mo-lepid    0.00397   0.01342   0.29570   3.33000   0.00000  0.989 0.743   
+## cu-lepid    0.00301   0.01032   0.29150   0.00000   1.91000  0.992 0.299   
+## cr-menez    0.00238   0.00487   0.48800   2.33000   0.00000  0.995 0.459   
+## le-piau     0.00221   0.00332   0.66450   1.17000   0.09000  0.997 0.127   
+## pimel-sp    0.00060   0.00207   0.28910   0.50000   0.00000  0.998 0.746   
+## le-melan    0.00044   0.00161   0.27510   0.00000   0.18000  0.999 0.250   
+## sy-marmo    0.00025   0.00097   0.25600   0.08000   0.00000  0.999 0.684   
+## le-taeni    0.00022   0.00081   0.27510   0.00000   0.09000  0.999 0.250   
+## co-macro    0.00021   0.00073   0.28810   0.17000   0.00000  0.999 0.762   
+## he-margi    0.00020   0.00047   0.41840   0.17000   0.00000  1.000 0.484   
+## mo-costa    0.00014   0.00049   0.29150   0.00000   0.09000  1.000 0.298   
+## co-heter    0.00010   0.00034   0.28910   0.08000   0.00000  1.000 0.745   
+## ps-rhomb    0.00006   0.00019   0.29560   0.08000   0.00000  1.000 0.799   
+## ps-genise   0.00006   0.00019   0.29560   0.08000   0.00000  1.000 0.799   
+## se-spilo    0.00006   0.00019   0.29560   0.08000   0.00000  1.000 0.799   
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## Permutation: free
+## Number of permutations: 999</code></pre>
+<div class="inline-figure"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-463-1.png" alt="" width="672"></div>
+</div>
+<div id="permanova-usando-matrizes-de-distâncias-adonis2" class="section level2" number="27.9">
+<h2>
+<span class="header-section-number">27.9</span> PerMANOVA usando Matrizes de Distâncias <code>adonis2</code><a class="anchor" aria-label="anchor" href="#permanova-usando-matrizes-de-dist%C3%A2ncias-adonis2"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Per</strong>mutational <strong>M</strong>ultivariate <strong>AN</strong>alysis <strong>0</strong>f <strong>VA</strong>riance using Distance Matrices</p>
+<p><a href="https://uw.pressbooks.pub/appliedmultivariatestatistics/chapter/permanova/" class="uri">https://uw.pressbooks.pub/appliedmultivariatestatistics/chapter/permanova/</a>
+<a href="https://rpubs.com/hafezahmad/948799" class="uri">https://rpubs.com/hafezahmad/948799</a></p>
+<div class="sourceCode" id="cb789"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/adonis.html">adonis2</a></span><span class="op">(</span><span class="va">m_trab</span> <span class="op">~</span> <span class="va">area</span>, data <span class="op">=</span> <span class="va">t_grps</span>, method <span class="op">=</span> <span class="st">"bray"</span><span class="op">)</span></span>
+<span><span class="co">## default test by terms</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/adonis.html">adonis2</a></span><span class="op">(</span><span class="va">m_trab</span> <span class="op">~</span> <span class="va">area</span><span class="op">*</span><span class="va">ambiente</span>, data <span class="op">=</span> <span class="va">t_grps</span><span class="op">)</span></span>
+<span><span class="co">## overall tests</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/adonis.html">adonis2</a></span><span class="op">(</span><span class="va">m_trab</span> <span class="op">~</span> <span class="va">area</span><span class="op">*</span><span class="va">ambiente</span>, data <span class="op">=</span> <span class="va">t_grps</span>, by <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Permutation test for adonis under reduced model
+## Permutation: free
+## Number of permutations: 999
+## 
+## adonis2(formula = m_trab ~ area, data = t_grps, method = "bray")
+##          Df SumOfSqs      R2      F Pr(&gt;F)    
+## Model     1   0.9772 0.11983 2.8589  0.001 ***
+## Residual 21   7.1781 0.88017                  
+## Total    22   8.1554 1.00000                  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## Permutation test for adonis under reduced model
+## Permutation: free
+## Number of permutations: 999
+## 
+## adonis2(formula = m_trab ~ area * ambiente, data = t_grps)
+##          Df SumOfSqs     R2      F Pr(&gt;F)    
+## Model     3   2.6333 0.3229 3.0202  0.001 ***
+## Residual 19   5.5220 0.6771                  
+## Total    22   8.1554 1.0000                  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## Permutation test for adonis under reduced model
+## Permutation: free
+## Number of permutations: 999
+## 
+## adonis2(formula = m_trab ~ area * ambiente, data = t_grps, by = NULL)
+##          Df SumOfSqs     R2      F Pr(&gt;F)    
+## Model     3   2.6333 0.3229 3.0202  0.001 ***
+## Residual 19   5.5220 0.6771                  
+## Total    22   8.1554 1.0000                  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+<p>Anderson (2001, Fig. 4) warns that the method may confound location and dispersion effects: significant differences may be caused by different within-group variation (dispersion) instead of different mean values of the groups (see Warton et al. 2012 for a general analysis). However, it seems that adonis2 is less sensitive to dispersion effects than some of its alternatives (anosim, mrpp). Function betadisper is a sister function to adonis2 to study the differences in dispersion within the same geometric framework.</p>
+<div id="usando-função-betadisper" class="section level3" number="27.9.1">
+<h3>
+<span class="header-section-number">27.9.1</span> Usando função <code>betadisper</code><a class="anchor" aria-label="anchor" href="#usando-fun%C3%A7%C3%A3o-betadisper"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb791"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">666</span><span class="op">)</span></span>
+<span><span class="co">## Bray-Curtis distances between samples</span></span>
+<span><span class="va">dis</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/vegdist.html">vegdist</a></span><span class="op">(</span><span class="va">m_trab</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Calculate multivariate dispersions</span></span>
+<span><span class="va">mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/betadisper.html">betadisper</a></span><span class="op">(</span><span class="va">dis</span>, <span class="va">groups</span><span class="op">)</span></span>
+<span><span class="va">mod</span></span>
+<span></span>
+<span><span class="co">## Perform test</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Permutation test for F</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">permutest</a></span><span class="op">(</span><span class="va">mod</span>, pairwise <span class="op">=</span> <span class="cn">TRUE</span>, permutations <span class="op">=</span> <span class="fl">99</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Tukey's Honest Significant Differences</span></span>
+<span><span class="va">mod.HSD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/TukeyHSD.html">TukeyHSD</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod.HSD</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Plot the groups and distances to centroids on the</span></span>
+<span><span class="co">## first two PCoA axes</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## with data ellipses instead of hulls</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod</span>, ellipse <span class="op">=</span> <span class="cn">TRUE</span>, hull <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># 1 sd data ellipse</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod</span>, ellipse <span class="op">=</span> <span class="cn">TRUE</span>, hull <span class="op">=</span> <span class="cn">FALSE</span>, conf <span class="op">=</span> <span class="fl">0.90</span><span class="op">)</span> <span class="co"># 90% data ellipse</span></span>
+<span></span>
+<span><span class="co"># plot with manual colour specification</span></span>
+<span><span class="va">my_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"#1b9e77"</span>, <span class="st">"#7570b3"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod</span>, col <span class="op">=</span> <span class="va">my_cols</span>, pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">16</span>,<span class="fl">17</span><span class="op">)</span>, cex <span class="op">=</span> <span class="fl">1.1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## can also specify which axes to plot, ordering respected</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod</span>, axes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3</span>,<span class="fl">1</span><span class="op">)</span>, seg.col <span class="op">=</span> <span class="st">"forestgreen"</span>, seg.lty <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Draw a boxplot of the distances to centroid for each group</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## `scores` and `eigenvals` also work</span></span>
+<span><span class="va">scrs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/scores.html">scores</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">scrs</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/scores.html">scores</a></span><span class="op">(</span><span class="va">mod</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, display <span class="op">=</span> <span class="st">"sites"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># group centroids/medians </span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/scores.html">scores</a></span><span class="op">(</span><span class="va">mod</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, display <span class="op">=</span> <span class="st">"centroids"</span><span class="op">)</span></span>
+<span><span class="co"># eigenvalues from the underlying principal coordinates analysis</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/eigenvals.html">eigenvals</a></span><span class="op">(</span><span class="va">mod</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="co">## try out bias correction; compare with mod3</span></span>
+<span><span class="va">mod3B</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/betadisper.html">betadisper</a></span><span class="op">(</span><span class="va">dis</span>, <span class="va">groups</span>, type <span class="op">=</span> <span class="st">"median"</span>, bias.adjust<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">mod3B</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">permutest</a></span><span class="op">(</span><span class="va">mod3B</span>, permutations <span class="op">=</span> <span class="fl">99</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## should always work for a single group</span></span>
+<span><span class="va">group</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="st">"Serido"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">NROW</a></span><span class="op">(</span><span class="va">m_trab</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/betadisper.html">betadisper</a></span><span class="op">(</span><span class="va">dis</span>, <span class="va">group</span>, type <span class="op">=</span> <span class="st">"median"</span><span class="op">)</span></span>
+<span><span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/betadisper.html">betadisper</a></span><span class="op">(</span><span class="va">dis</span>, <span class="va">group</span>, type <span class="op">=</span> <span class="st">"centroid"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## simulate missing values in 'd' and 'group'</span></span>
+<span><span class="co">## using spatial medians</span></span>
+<span><span class="va">groups</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">20</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="va">dis</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">20</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="va">mod2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/betadisper.html">betadisper</a></span><span class="op">(</span><span class="va">dis</span>, <span class="va">groups</span><span class="op">)</span> <span class="co">## messages</span></span></code></pre></div>
+<pre><code>## missing observations due to 'group' removed</code></pre>
+<pre><code>## missing observations due to 'd' removed</code></pre>
+<div class="sourceCode" id="cb794"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mod2</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">permutest</a></span><span class="op">(</span><span class="va">mod2</span>, permutations <span class="op">=</span> <span class="fl">99</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">mod2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot</a></span><span class="op">(</span><span class="va">mod2</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/TukeyHSD.html">TukeyHSD</a></span><span class="op">(</span><span class="va">mod2</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Using group centroids</span></span>
+<span><span class="va">mod3</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/betadisper.html">betadisper</a></span><span class="op">(</span><span class="va">dis</span>, <span class="va">groups</span>, type <span class="op">=</span> <span class="st">"centroid"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## missing observations due to 'group' removed
+## missing observations due to 'd' removed</code></pre>
+<div class="sourceCode" id="cb796"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mod3</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/anova.cca.html">permutest</a></span><span class="op">(</span><span class="va">mod3</span>, permutations <span class="op">=</span> <span class="fl">99</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/anova.html">anova</a></span><span class="op">(</span><span class="va">mod3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">mod3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot</a></span><span class="op">(</span><span class="va">mod3</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/TukeyHSD.html">TukeyHSD</a></span><span class="op">(</span><span class="va">mod3</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##  Homogeneity of multivariate dispersions
+## 
+## Call: betadisper(d = dis, group = groups)
+## 
+## No. of Positive Eigenvalues: 19
+## No. of Negative Eigenvalues: 3
+## 
+## Average distance to median:
+## Buique Serido 
+## 0.5633 0.5497 
+## 
+## Eigenvalues for PCoA axes:
+## (Showing 8 of 22 eigenvalues)
+##  PCoA1  PCoA2  PCoA3  PCoA4  PCoA5  PCoA6  PCoA7  PCoA8 
+## 1.5581 1.4071 1.0818 0.8493 0.7219 0.5358 0.3977 0.3573 
+## Analysis of Variance Table
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq F value Pr(&gt;F)
+## Groups     1 0.001048 0.0010480  0.3123 0.5822
+## Residuals 21 0.070467 0.0033556               
+## 
+## Permutation test for homogeneity of multivariate dispersions
+## Permutation: free
+## Number of permutations: 99
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq      F N.Perm Pr(&gt;F)
+## Groups     1 0.001048 0.0010480 0.3123     99   0.58
+## Residuals 21 0.070467 0.0033556                     
+## 
+## Pairwise comparisons:
+## (Observed p-value below diagonal, permuted p-value above diagonal)
+##         Buique Serido
+## Buique           0.58
+## Serido 0.58218       
+## List of 2
+##  $ sites    : num [1:23, 1:2] -0.201726 0.052322 -0.000111 -0.128525 0.069086 ...
+##   ..- attr(*, "dimnames")=List of 2
+##   .. ..$ : chr [1:23] "S-R-CT1" "S-R-CP1" "S-A-TA1" "S-R-CT2" ...
+##   .. ..$ : chr [1:2] "PCoA1" "PCoA2"
+##  $ centroids: num [1:2, 1:2] 0.111 -0.108 0.136 -0.109
+##   ..- attr(*, "dimnames")=List of 2
+##   .. ..$ : chr [1:2] "Buique" "Serido"
+##   .. ..$ : chr [1:2] "PCoA1" "PCoA2"
+##                 PCoA1       PCoA2      PCoA3       PCoA4
+## S-R-CT1 -0.2017256132  0.10351405 -0.2321564 -0.12321307
+## S-R-CP1  0.0523216794 -0.46253086  0.1031103 -0.03425336
+## S-A-TA1 -0.0001105738 -0.30528913  0.3413382 -0.11053590
+## S-R-CT2 -0.1285245294  0.10255946 -0.3491635 -0.11933450
+## S-R-CP2  0.0690861087 -0.45374951 -0.2225214  0.12328578
+## S-A-TA2 -0.2871743927 -0.03736118  0.3523556 -0.22773557
+##             PCoA1      PCoA2       PCoA3       PCoA4
+## Buique  0.1107821  0.1362774  0.07608946  0.06671195
+## Serido -0.1076160 -0.1092139 -0.07921639 -0.06354072
+##      PCoA1      PCoA2      PCoA3      PCoA4      PCoA5      PCoA6      PCoA7 
+##  1.5581366  1.4071471  1.0818039  0.8492572  0.7218736  0.5358491  0.3976945 
+##      PCoA8      PCoA9     PCoA10     PCoA11     PCoA12     PCoA13     PCoA14 
+##  0.3572736  0.2888030  0.2084683  0.1972004  0.1604109  0.1094020  0.1042547 
+##     PCoA15     PCoA16     PCoA17     PCoA18     PCoA19     PCoA20     PCoA21 
+##  0.0875008  0.0806762  0.0506834  0.0308129  0.0195090 -0.0042791 -0.0237525 
+##     PCoA22 
+## -0.0633588 
+## Analysis of Variance Table
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq F value Pr(&gt;F)
+## Groups     1 0.001574 0.0015739  0.4282   0.52
+## Residuals 21 0.077190 0.0036757               
+## 
+## Permutation test for homogeneity of multivariate dispersions
+## Permutation: free
+## Number of permutations: 99
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq      F N.Perm Pr(&gt;F)
+## Groups     1 0.001574 0.0015739 0.4282     99   0.53
+## Residuals 21 0.077190 0.0036757                     
+## 
+##  Homogeneity of multivariate dispersions
+## 
+## Call: betadisper(d = dis, group = groups)
+## 
+## No. of Positive Eigenvalues: 16
+## No. of Negative Eigenvalues: 2
+## 
+## Average distance to median:
+## Buique Serido 
+## 0.5474 0.5334 
+## 
+## Eigenvalues for PCoA axes:
+## (Showing 8 of 18 eigenvalues)
+##  PCoA1  PCoA2  PCoA3  PCoA4  PCoA5  PCoA6  PCoA7  PCoA8 
+## 1.3690 1.1263 0.9269 0.8041 0.6184 0.4063 0.3270 0.2469 
+## 
+## Permutation test for homogeneity of multivariate dispersions
+## Permutation: free
+## Number of permutations: 99
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq      F N.Perm Pr(&gt;F)
+## Groups     1 0.000931 0.0009314 0.1433     99   0.73
+## Residuals 17 0.110468 0.0064981                     
+## Analysis of Variance Table
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq F value Pr(&gt;F)
+## Groups     1 0.000931 0.0009314  0.1433 0.7097
+## Residuals 17 0.110468 0.0064981               
+## 
+##  Homogeneity of multivariate dispersions
+## 
+## Call: betadisper(d = dis, group = groups, type = "centroid")
+## 
+## No. of Positive Eigenvalues: 16
+## No. of Negative Eigenvalues: 2
+## 
+## Average distance to centroid:
+## Buique Serido 
+## 0.5480 0.5348 
+## 
+## Eigenvalues for PCoA axes:
+## (Showing 8 of 18 eigenvalues)
+##  PCoA1  PCoA2  PCoA3  PCoA4  PCoA5  PCoA6  PCoA7  PCoA8 
+## 1.3690 1.1263 0.9269 0.8041 0.6184 0.4063 0.3270 0.2469 
+## 
+## Permutation test for homogeneity of multivariate dispersions
+## Permutation: free
+## Number of permutations: 99
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq      F N.Perm Pr(&gt;F)
+## Groups     1 0.000833 0.0008334 0.2153     99   0.61
+## Residuals 17 0.065793 0.0038702                     
+## Analysis of Variance Table
+## 
+## Response: Distances
+##           Df   Sum Sq   Mean Sq F value Pr(&gt;F)
+## Groups     1 0.000833 0.0008334  0.2153 0.6485
+## Residuals 17 0.065793 0.0038702</code></pre>
+<p><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-1.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-2.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-3.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-4.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-5.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-6.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-7.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-8.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-9.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-10.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-11.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-12.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-465-13.png" alt="" width="672"></p>
+</div>
+</div>
+<div id="apêndices-21" class="section level2 unnumbered">
+<h2>Apêndices<a class="anchor" aria-label="anchor" href="#ap%C3%AAndices-21"><i class="fas fa-link"></i></a>
+</h2>
+<div id="sites-consultados-8" class="section level3 unnumbered">
+<h3>Sites consultados<a class="anchor" aria-label="anchor" href="#sites-consultados-8"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="https://rpubs.com/hafezahmad/948799">rpubs</a>
+<a href="https://uw.pressbooks.pub/appliedmultivariatestatistics/chapter/permdisp/">Permdist</a>
+<a href="https://www.youtube.com/watch?v=1QGI6u0BVnQ">Video</a>
+<a href="https://www.youtube.com/watch?v=1ETBgbXl-BM">Video</a>
+<a href="https://gist.github.com/mcgoodman/58c9d1257fd1625954a4ffa1c3301939">Pairwise Permanova</a></p>
+</div>
+</div>
+<div id="script-limpo-15" class="section level2 unnumbered">
+<h2>Script limpo<a class="anchor" aria-label="anchor" href="#script-limpo-15"><i class="fas fa-link"></i></a>
+</h2>
+<p>Aqui apresento o scrip na íntegra sem os textos ou outros comentários. Você pode copiar e colar no R para executa-lo. Lembre de remover os <span style="color:green"><code>#</code></span> ou <span style="color:green"><code>##</code></span> caso necessite executar essas linhas.</p>
+</div>
+<div id="referências-23" class="section level2 unnumbered">
+<h2>Referências<a class="anchor" aria-label="anchor" href="#refer%C3%AAncias-23"><i class="fas fa-link"></i></a>
+</h2>
+
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="nmds2.html"><span class="header-section-number">26</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></div>
+<div class="next"><a href="nomes.html"><span class="header-section-number">28</span> Nomenclatura das matrizes em AMD</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li>
+<a class="nav-link" href="#marrisa"><span class="header-section-number">27</span> R Modulo 15 - Comparações multivariadas</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#procedimento-de-permuta%C3%A7%C3%B5es-m%C3%BAltiplas-mrpp-e-an%C3%A1lise-de-esp%C3%A9cies-indicadoras-isa">Procedimento de Permutações Múltiplas (MRPP) e Análise de Espécies Indicadoras (ISA)</a></li>
+<li><a class="nav-link" href="#apresenta%C3%A7%C3%A3o-22">Apresentação</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-19"><span class="header-section-number">27.1</span> Organização básica</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#sobre-os-dados-do-ppbio-8"><span class="header-section-number">27.1.1</span> Sobre os dados do PPBio</a></li>
+<li><a class="nav-link" href="#a-planilha-ppbio-grupos-1"><span class="header-section-number">27.1.2</span> A planilha PPBio Grupos</a></li>
+<li><a class="nav-link" href="#importando-as-planilhas-1"><span class="header-section-number">27.1.3</span> Importando as planilhas</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#rein%C3%ADcio-1-3"><span class="header-section-number">27.2</span> REINÍCIO 1</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#tamanho-da-matriz-2"><span class="header-section-number">27.2.1</span> Tamanho da matriz</a></li></ul>
+</li>
+<li><a class="nav-link" href="#classifica%C3%A7%C3%A3o-2"><span class="header-section-number">27.3</span> Classificação</a></li>
+<li><a class="nav-link" href="#hist%C3%B3rico-das-fus%C3%B5es-3"><span class="header-section-number">27.4</span> Histórico das fusões</a></li>
+<li><a class="nav-link" href="#mrpp"><span class="header-section-number">27.5</span> MRPP</a></li>
+<li>
+<a class="nav-link" href="#rein%C3%ADcio-2-2"><span class="header-section-number">27.6</span> REINÍCIO 2</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#interpreta%C3%A7%C3%A3o-da-mrpp"><span class="header-section-number">27.6.1</span> Interpretação da MRPP</a></li>
+<li><a class="nav-link" href="#interpreta%C3%A7%C3%A3o-dos-resultados-do-output-ou-call-do-r"><span class="header-section-number">27.6.2</span> Interpretação dos resultados do output ou Call do R</a></li>
+<li><a class="nav-link" href="#gr%C3%A1fico-da-mrpp"><span class="header-section-number">27.6.3</span> Gráfico da MRPP</a></li>
+<li><a class="nav-link" href="#interpreta%C3%A7%C3%A3o-do-gr%C3%A1fico"><span class="header-section-number">27.6.4</span> Interpretação do Gráfico</a></li>
+<li><a class="nav-link" href="#avaliando-as-dist%C3%A2ncias-m%C3%A9dias-meandist"><span class="header-section-number">27.6.5</span> Avaliando as distâncias médias meandist</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#isa"><span class="header-section-number">27.7</span> ISA</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#organizando-os-grupos"><span class="header-section-number">27.7.1</span> Organizando os grupos</a></li>
+<li><a class="nav-link" href="#valores-indicativos-iv"><span class="header-section-number">27.7.2</span> Valores indicativos (IV)</a></li>
+<li><a class="nav-link" href="#multi-level-pattern-analysis"><span class="header-section-number">27.7.3</span> Multi-level Pattern Analysis</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#anosim-e-simper"><span class="header-section-number">27.8</span> ANOSIM e SIMPER</a></li>
+<li>
+<a class="nav-link" href="#permanova-usando-matrizes-de-dist%C3%A2ncias-adonis2"><span class="header-section-number">27.9</span> PerMANOVA usando Matrizes de Distâncias adonis2</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#usando-fun%C3%A7%C3%A3o-betadisper"><span class="header-section-number">27.9.1</span> Usando função betadisper</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#ap%C3%AAndices-21">Apêndices</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#sites-consultados-8">Sites consultados</a></li></ul>
+</li>
+<li><a class="nav-link" href="#script-limpo-15">Script limpo</a></li>
+<li><a class="nav-link" href="#refer%C3%AAncias-23">Referências</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 15/09/2026 12:34:34.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

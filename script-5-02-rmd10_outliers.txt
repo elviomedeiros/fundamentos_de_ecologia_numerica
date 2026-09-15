@@ -1,0 +1,201 @@
+# #install.packages("openxlsx")
+# #install.packages("moments")
+# #install.packages("matrixStats")
+# #install.packages("gt")
+# #install.packages("knitr")
+# #install.packages("kableExtra")
+# #install.packages("tibble")
+# dev.off() #apaga os graficos, se houver algum
+# rm(list=ls(all=TRUE)) #limpa a memória
+# cat("\014") #limpa o console
+# #options(scipen = 999) #sem notação científica
+# getwd()
+# setwd("C:/Seu/Diretório/De/Trabalho")
+library(openxlsx)
+m_bruta <- read.xlsx("matrizes/ppbio06c-peixes.xlsx",
+                   rowNames = T, colNames = T,
+                   sheet = "Sheet1")
+str(m_bruta)
+m_bruta_ma <- as.matrix(m_bruta) #lê m_bruta como uma matriz
+str(m_bruta_ma)
+#m_bruta
+m_bruta_ma[1:5,1:5] #[1:5,1:5] mostra apenas as linhas e colunas de 1 a 5.
+#m_bruta <- (m_bruta)
+#View(m_bruta)
+print(m_bruta)
+head(m_bruta)
+str(m_bruta)
+mode(m_bruta)
+class(m_bruta)
+#?str
+range(m_bruta) #menor e maior valores
+length(m_bruta) #no. de colunas
+ncol(m_bruta) #no. de N colunas
+nrow(m_bruta) #no. de M linhas
+sum(lengths(m_bruta)) #soma os nos. de colunas
+length(as.matrix(m_bruta)) #tamanho da matriz m x n
+sum(m_bruta == 0) # número de observações igual a zero
+sum(m_bruta > 0) # número de observações maiores que zero
+zeros <- (sum(m_bruta == 0)/length(as.matrix(m_bruta)))*100 # proporção de zeros na matriz
+zeros
+tamanho <- data.frame(
+  Comando = c("range", "lenght", "m cols", "n linhas", "Tamanho", "Tamanho",
+             "Zeros", "Nao zeros", "% Zeros"),
+  Resultado = c(paste(range(m_bruta), collapse = " - "), length(m_bruta), ncol(m_bruta),
+                nrow(m_bruta), sum(lengths(m_bruta)), length(as.matrix(m_bruta)), sum(m_bruta == 0),
+                sum(m_bruta > 0), round(zeros, 1))
+)
+tamanho
+knitr::kable(tamanho, format = "markdown", caption = "Resumo das informações sobre o tamanho da matriz")
+euclid <- dist(m_bruta, method = "euclidian", diag = TRUE, upper = FALSE)
+#?dist
+#euclid
+str(euclid)
+mode(euclid)
+class(euclid)
+length(as.matrix(euclid))
+as.matrix(euclid)[1:6, 1:6] #mostra as 5 primeiras linhas e colunas da matriz
+euclid_ma <- (as.matrix(euclid))
+#View(euclid_ma)
+str(euclid_ma)
+mode(euclid_ma)
+class(euclid_ma)
+euclid_ma[1:5, 1:5] #mostra as 5 primeiras linhas e colunas da matriz
+range(m_bruta)
+range(euclid)
+min(euclid)
+max(euclid)
+mean(euclid) #CENTROIDE!! OU Grand mean
+sd(euclid)  #Standard deviation
+centroide <- mean(euclid)
+centroide
+length(euclid)
+m <- nrow(m_bruta)
+m
+m*(m-1)/2
+summary(euclid)
+Sumario1 <- cbind(min(euclid),
+                  max(euclid),
+                  sd(euclid),
+                  mean(euclid),
+                  length(euclid))
+colnames(Sumario1) <- c("Minimo", "Maximo", "Desv.Padr", "Media", "m(m-1)/2")
+rownames(Sumario1) <- ("Valores")
+Sumario1
+range(euclid)
+par(mfrow=c(2,1))
+hist(euclid,
+     breaks = 15, #determina o no. de colunas do histograma
+     xlim = range(floor(min(euclid)), ceiling(max(euclid))), 
+     xlab = "Distr. de Frequências",
+     freq = FALSE)
+curve(dnorm(x, mean=mean(euclid), sd=sd(euclid)), add=TRUE)
+boxplot.default(euclid, horizontal = TRUE, frame = FALSE,
+                xlab="Distr. de Frequências",
+                ylim=c(floor(min(euclid)), ceiling(max(euclid)))) #Limites do eixo Y
+# dev.off()
+library(matrixStats)
+library(moments)
+euclid_ma <- as.matrix(euclid)
+euclid_ma
+range(euclid_ma) #valor errado
+mean(euclid_ma) #valor errado
+sd(euclid_ma) #valor errado
+is.na(euclid_ma) <- euclid_ma==0 #atribui n.a. aos valores = 0
+mean(euclid_ma, na.rm=T)  #valor correto, omite valores n.a. do calculo
+mean(euclid_ma, na.rm=T) #valor correto, omite valores n.a. do calculo
+sd(euclid_ma, na.rm=T) #valor correto, omite valores n.a. do calculo
+#colMeans(euclid_ma, na.rm=T) #omite valores n.a. do calculo
+#rowMeans(euclid_ma, na.rm=T) #omite valores n.a. do calculo
+centroide_ma <- mean(euclid_ma, na.rm=T)
+av.dist <- (as.matrix(colMeans(euclid_ma, na.rm=T)))
+av.desvpad <- (as.matrix(colSds(euclid_ma, na.rm=T)))
+dp.centroide_ma <- (av.dist-centroide_ma)/(colSds(av.dist)) #ou z-scores
+list <- as.matrix(cbind(av.dist, av.desvpad, dp.centroide_ma))
+list
+colnames(list, do.NULL = FALSE)
+colnames(list) <- c("Av.Dist", "Av.StDev", "DP.Centroide")
+list2 <- list[order(list[,1], decreasing = TRUE),] #[,1] ou o nome da coluna
+list2
+par(mfrow=c(3,1))
+hist(list2[, "Av.Dist"],
+     breaks = 15, #determina o no. de colunas do histograma
+     xlab = "Distr. de Frequências das Distâncias (em dp) para o centroide",
+     main = "Distribuição de Frequência da distância média para o centroide",
+     xlim = range(floor(min(av.dist)), ceiling(max(av.dist))), #substitua aqui o menor e maior valor do `range()`
+     freq = T)
+hist(list2[, "Av.Dist"],
+     breaks = 15, #determina o no. de colunas do histograma
+     xlab = "Distr. de Frequências das Distâncias (em dp) para o centroide",
+     main = "Curva de normalidade ajustada para a Distribuição de Frequência",
+     xlim = range(floor(min(av.dist)), ceiling(max(av.dist))), #substitua aqui o menor e maior valor do `range()`
+     freq = F)
+curve(dnorm(x, mean=mean(list2[, "Av.Dist"]), sd=sd(list2[, "Av.Dist"])), add=TRUE)
+boxplot.default(list2[, "Av.Dist"], horizontal = TRUE, frame = FALSE,
+                xlab="Distr. de Frequências",
+                ylim=c(floor(min(av.dist)), ceiling(max(av.dist)))) #substitua aqui o menor e maior valor do `range()`
+par(mfrow=c(1,1))
+range(dp.centroide_ma)
+par(mfrow=c(3,1))
+hist(list2[, "DP.Centroide"],
+     breaks = 15, #determina o no. de colunas do histograma
+     xlab = "Distr. de Frequências das Distâncias dos desvios padões para o centroide",
+     main = "Distribuição de Frequência dos desvio padões das distâncias médias para o centroide",
+     xlim = range(floor(min(dp.centroide_ma)), ceiling(max(dp.centroide_ma))), #substitua aqui o menor e maior valor do `range()`
+     freq = T)
+hist(list2[, "DP.Centroide"],
+     breaks = 15, #determina o no. de colunas do histograma
+     xlab = "Distr. de Frequências das Distâncias dos desvios padrões das distâncias médias para o centroide",
+     main = "Curva de normalidade ajustada para a Distribuição de Frequência",
+     xlim = range(floor(min(dp.centroide_ma)), ceiling(max(dp.centroide_ma))), #substitua aqui o menor e maior valor do `range()`
+     freq = F)
+curve(dnorm(x, mean=mean(list2[, "DP.Centroide"]), sd=sd(list2[, "DP.Centroide"])), add=TRUE)
+boxplot.default(list2[, "DP.Centroide"], horizontal = TRUE, frame = FALSE,
+                xlab="Distr. de Frequências",
+                ylim=c(floor(min(dp.centroide_ma)), ceiling(max(dp.centroide_ma)))) #substitua aqui o menor e maior valor do `range()`
+par(mfrow=c(1,1))
+# dev.off()
+cutoff <- 2.0
+library(gt)
+format(cutoff, nsmall = 1)
+listf <- as.data.frame(list2)
+listf$Outliers <- ifelse(listf$DP.Centroide>-cutoff #CUTOFF MENOR QUE -'cutoff
+                         & listf$DP.Centroide<cutoff,  #CUTOFF MAIOR QUE 'cutoff'
+                         "", "OUT") 
+listf
+gt(cbind(Sitios=rownames(listf),listf))
+part <- c("B-A-MU4", "B-A-MU3", "S-A-TA4", "S-R-CT3")
+part
+m_bruta_part <- m_bruta[!(row.names(m_bruta) %in% c(part)),]
+#m_bruta_part
+sum <- colSums(m_bruta_part)
+sum
+zero_sum_cols <- names(which(colSums(m_bruta_part) == 0))
+zero_sum_cols #nomes das espécies zeradas
+m_bruta_part2 <- m_bruta_part[(colSums(m_bruta_part) != 0)] #em != a exclamação inverte o sentido
+zero_sum_cols2 <- names(which(colSums(m_bruta_part2) == 0))
+zero_sum_cols2 #nomes das espécies zeradas
+sum<-colSums(m_bruta_part2)
+sum
+#m_bruta_part2
+#m_bruta_part2 <- as.matrix(m_bruta_part2)
+str(m_bruta_part2)
+length(as.matrix(m_bruta_part2))
+# df <- data.frame(Sites = rownames(m_bruta), m_bruta,
+#                  row.names = NULL,
+#                  check.names = FALSE) #add titulo a primeira coluna
+# 
+# write.table(m_bruta_part2, "m_trabcsv.csv",
+#             sep = ";", dec = ".", #"\t",
+#             row.names = TRUE,
+#             quote = TRUE,
+#             append = FALSE)
+# 
+# m_trab <- read.csv("m_trabcsv.csv",
+#                    sep = ";", dec = ".",
+#                    row.names = 1,
+#                    header = TRUE,
+#                    na.strings = NA,
+#                    check.names = FALSE, #impede que o R mude os nomes das colunas
+#                    col.names = gsub("(^|_)([a-z])", "\\1\\U\\2",
+#                                     names(m_trab), perl = TRUE))

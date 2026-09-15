@@ -108,10 +108,12 @@
 <li><a class="active" href="upgma.html"><span class="header-section-number">21</span> R Módulo 11.1 - Análise de Classificação Hierárquica - SAHN</a></li>
 <li><a class="" href="kmeans.html"><span class="header-section-number">22</span> R Módulo 11.2 - Análise de Classificação Não-hierárquica - K-Means</a></li>
 <li><a class="" href="pca.html"><span class="header-section-number">23</span> R Módulo 12 - Análise de Componentes Principais - PCA</a></li>
-<li><a class="" href="nmds.html"><span class="header-section-number">24</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
-<li><a class="" href="nmds2.html"><span class="header-section-number">25</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="dcaordgraf.html"><span class="header-section-number">24</span> R Modulo 13 - Gráficos de ordenação e DCA</a></li>
+<li><a class="" href="nmds.html"><span class="header-section-number">25</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="nmds2.html"><span class="header-section-number">26</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="marrisa.html"><span class="header-section-number">27</span> R Modulo 15 - Comparações multivariadas</a></li>
 <li class="book-part">VI. INFORMAÇÕES GERAIS</li>
-<li><a class="" href="nomes.html"><span class="header-section-number">26</span> Nomenclatura das matrizes em AMD</a></li>
+<li><a class="" href="nomes.html"><span class="header-section-number">28</span> Nomenclatura das matrizes em AMD</a></li>
 <li><a class="" href="bibliografia-geral.html">Bibliografia Geral</a></li>
 </ul>
 
@@ -141,33 +143,42 @@
 <h2>
 <span class="header-section-number">21.1</span> Organização básica<a class="anchor" aria-label="anchor" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-13"><i class="fas fa-link"></i></a>
 </h2>
-<div class="sourceCode" id="cb554"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span> <span class="co">#apaga os graficos, se houver algum</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span>all<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="co">##LIMPA A MEMORIA</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"\014"</span><span class="op">)</span> <span class="co">#limpa o console </span></span>
-<span><span class="co">#rm(list=ls(all=TRUE)); cat("\014"); dev.off() # tudo na mesma linha</span></span></code></pre></div>
-<div id="pacotes" class="section level3" number="21.1.1">
+<div id="pacotes-do-módulo-9" class="section level3" number="21.1.1">
 <h3>
-<span class="header-section-number">21.1.1</span> Pacotes<a class="anchor" aria-label="anchor" href="#pacotes"><i class="fas fa-link"></i></a>
+<span class="header-section-number">21.1.1</span> Pacotes do módulo<a class="anchor" aria-label="anchor" href="#pacotes-do-m%C3%B3dulo-9"><i class="fas fa-link"></i></a>
 </h3>
-<p>Instalando os pacotes necessários para esse módulo</p>
+<p>Instalando os pacotes necessários para esse módulo.</p>
+<div class="sourceCode" id="cb554"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("openxlsx")</span></span>
+<span><span class="co"># install.packages("dplyr")</span></span>
+<span><span class="co"># install.packages("vegan")</span></span>
+<span><span class="co"># install.packages("knitr")</span></span>
+<span><span class="co"># install.packages("kableExtra")</span></span>
+<span><span class="co"># install.packages("RColorBrewer")</span></span>
+<span><span class="co"># install.packages("gplots")</span></span></code></pre></div>
 <div class="sourceCode" id="cb555"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"tidyverse"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"openxlsx"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"vegan"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"dplyr"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"RColorBrewer"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"gplots"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb556"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span></code></pre></div>
 <p>Os códigos acima, são usados para instalar os pacotes necessários para este módulo. Esses códigos são comandos para instalar pacotes no R. Um pacote é uma coleção de funções, dados e documentação que ampliam as capacidades do R (<a href="https://cran.r-project.org/">R CRAN</a> e <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>). Depois de instalar um pacote, você precisa carregá-lo na sua sessão R com a função <code><a href="https://rdrr.io/r/base/library.html">library()</a></code>. Por exemplo, no código acima, carregamos o pacote <code>tidyverse</code>, usando a função <code><a href="https://ycphs.github.io/openxlsx/index.html">library(openxlsx)</a></code>. Isso irá permitir que você use as funções do pacote na sua sessão R. Você precisa carregar um pacote toda vez que iniciar uma nova sessão R e quiser usar um pacote instalado. Os demais pacotes instalados serão carregados ao longo desse tutorial a medida que cada pacote for sendo necessário.</p>
 <p>Agora vamos <strong>definir o diretório de trabalho</strong>. Esse código é usado para obter e definir o diretório de trabalho atual no R. O comando <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> retorna o caminho do diretório onde o R está lendo e salvando arquivos. O comando <code><a href="https://rdrr.io/r/base/getwd.html">setwd()</a></code> muda esse diretório de trabalho para o caminho especificado entre aspas. No seu caso, você deve ajustar o caminho para o seu próprio diretório de trabalho. <strong>Lembre de usar a barra “/” entre os diretórios. E não a contra-barra “\”.</strong></p>
+<div id="limpando-a-memória-9" class="section level4 unnumbered">
+<h4>Limpando a memória<a class="anchor" aria-label="anchor" href="#limpando-a-mem%C3%B3ria-9"><i class="fas fa-link"></i></a>
+</h4>
+<div class="sourceCode" id="cb556"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span> <span class="co">#apaga os graficos, se houver algum</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span>all<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="co">#limpa a memória</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"\014"</span><span class="op">)</span> <span class="co">#limpa o console </span></span>
+<span><span class="co">#options(scipen = 999) #sem notação científica</span></span></code></pre></div>
+</div>
+<div id="definindo-diretório-de-trabalho-6" class="section level4 unnumbered">
+<h4>Definindo Diretório de trabalho<a class="anchor" aria-label="anchor" href="#definindo-diret%C3%B3rio-de-trabalho-6"><i class="fas fa-link"></i></a>
+</h4>
 <p>Definindo o diretório de trabalho e instalando os pacotes necessários:</p>
 <div class="sourceCode" id="cb557"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">setwd</a></span><span class="op">(</span><span class="st">"C:/Seu/Diretório/De/Trabalho"</span><span class="op">)</span></span></code></pre></div>
 <p>Alternativamente você pode ir na barra de tarefas e escolhes as opções:<br>
 SESSION -&gt; SET WORKING DIRECTORY -&gt; CHOOSE DIRECTORY</p>
+</div>
 </div>
 <div id="sobre-os-dados-do-ppbio-4" class="section level3" number="21.1.2">
 <h3>
@@ -181,14 +192,21 @@ Figura 21.1: Parte da planilha de dados brutos do PPBio.
 </p>
 </div>
 </div>
-<div id="importando-a-planilha-de-trabalho-1" class="section level3" number="21.1.3">
-<h3>
-<span class="header-section-number">21.1.3</span> Importando a planilha de trabalho<a class="anchor" aria-label="anchor" href="#importando-a-planilha-de-trabalho-1"><i class="fas fa-link"></i></a>
-</h3>
+</div>
+<div id="importando-a-planilha-de-trabalho-1" class="section level2" number="21.2">
+<h2>
+<span class="header-section-number">21.2</span> Importando a planilha de trabalho<a class="anchor" aria-label="anchor" href="#importando-a-planilha-de-trabalho-1"><i class="fas fa-link"></i></a>
+</h2>
+<div class="infobox2 stopred">
+<div class="center">
+<p><span style="color:white"><strong>ATENÇÃO</strong></span></p>
+</div>
+<p>Os links para baixar as planilhas necessárias para repetir esse tutorial podem ser encontrados na seção <a href="bases.html#arqs">Arquivos disponíveis</a> do Capítulo <a href="bases.html#bases">Bases de dados</a>.</p>
+</div>
 <p>Note que o sómbolo <code>#</code> em programação R significa que o texto que vem depois dele é um comentário e não será executado pelo programa. Isso é útil para explicar o código ou deixar anotações. Ajuste a segunda linha do código abaixo para refletir <span style="color:blue">“C:/Seu/Diretório/De/Trabalho/Planilha.xlsx”</span>.</p>
 <div class="sourceCode" id="cb558"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ycphs.github.io/openxlsx/index.html">openxlsx</a></span><span class="op">)</span></span>
-<span><span class="va">ppbio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06p-peixes.xlsx"</span>,</span>
+<span><span class="va">ppbio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"matrizes/ppbio06p-peixes.xlsx"</span>,</span>
 <span>                   rowNames <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>                   colNames <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>                   sheet <span class="op">=</span> <span class="st">"Sheet1"</span><span class="op">)</span></span>
@@ -198,18 +216,17 @@ Figura 21.1: Parte da planilha de dados brutos do PPBio.
 <span><span class="co">#ppbio</span></span>
 <span><span class="co">#ppbio_ma</span></span></code></pre></div>
 </div>
-</div>
-<div id="id_502reinicio" class="section level2" number="21.2">
-<h2>
-<span class="header-section-number">21.2</span> REINÍCIO<a class="anchor" aria-label="anchor" href="#id_502reinicio"><i class="fas fa-link"></i></a>
+<div id="id_503reinicio" class="infobox2 stopred">
+<div id="reinício-6" class="section level2 unnumbered">
+<h2>REINÍCIO<a class="anchor" aria-label="anchor" href="#rein%C3%ADcio-6"><i class="fas fa-link"></i></a>
 </h2>
-<div class="greeting message" style="color: green;">
-<p><span style="color:red">ATENÇÃO</span> Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</p>
+<div class="center">
+<p><span style="color:white">Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</span></p>
 </div>
-<p>Aqui usaremos as matrizes transposta/relativizada/transformada/particionada</p>
+</div>
+</div>
 <div class="sourceCode" id="cb559"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m_trab</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ppbio</span><span class="op">)</span></span></code></pre></div>
-</div>
 <div id="nomenclatura-das-matrizes-em-amd" class="section level2" number="21.3">
 <h2>
 <span class="header-section-number">21.3</span> Nomenclatura das matrizes em AMD<a class="anchor" aria-label="anchor" href="#nomenclatura-das-matrizes-em-amd"><i class="fas fa-link"></i></a>
@@ -1522,12 +1539,12 @@ MCCUNE, B.; GRACE, J. B. <strong>Analysis of Ecological Communities</strong>. Gl
 </li>
 <li>
 <a class="nav-link" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-13"><span class="header-section-number">21.1</span> Organização básica</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#pacotes"><span class="header-section-number">21.1.1</span> Pacotes</a></li>
+<li><a class="nav-link" href="#pacotes-do-m%C3%B3dulo-9"><span class="header-section-number">21.1.1</span> Pacotes do módulo</a></li>
 <li><a class="nav-link" href="#sobre-os-dados-do-ppbio-4"><span class="header-section-number">21.1.2</span> Sobre os dados do PPBio</a></li>
-<li><a class="nav-link" href="#importando-a-planilha-de-trabalho-1"><span class="header-section-number">21.1.3</span> Importando a planilha de trabalho</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#id_502reinicio"><span class="header-section-number">21.2</span> REINÍCIO</a></li>
+<li><a class="nav-link" href="#importando-a-planilha-de-trabalho-1"><span class="header-section-number">21.2</span> Importando a planilha de trabalho</a></li>
+<li><a class="nav-link" href="#rein%C3%ADcio-6">REINÍCIO</a></li>
 <li><a class="nav-link" href="#nomenclatura-das-matrizes-em-amd"><span class="header-section-number">21.3</span> Nomenclatura das matrizes em AMD</a></li>
 <li>
 <a class="nav-link" href="#cluster-1-piloto-autom%C3%A1tico"><span class="header-section-number">21.4</span> Cluster 1: Piloto automático</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#hist%C3%B3rico-das-fus%C3%B5es"><span class="header-section-number">21.4.1</span> Histórico das fusões</a></li></ul>
@@ -1571,7 +1588,7 @@ MCCUNE, B.; GRACE, J. B. <strong>Analysis of Ecological Communities</strong>. Gl
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 13/08/2026 12:55:22.</p>
+    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 15/09/2026 12:34:34.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

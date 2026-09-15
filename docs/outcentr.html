@@ -108,10 +108,12 @@
 <li><a class="" href="upgma.html"><span class="header-section-number">21</span> R Módulo 11.1 - Análise de Classificação Hierárquica - SAHN</a></li>
 <li><a class="" href="kmeans.html"><span class="header-section-number">22</span> R Módulo 11.2 - Análise de Classificação Não-hierárquica - K-Means</a></li>
 <li><a class="" href="pca.html"><span class="header-section-number">23</span> R Módulo 12 - Análise de Componentes Principais - PCA</a></li>
-<li><a class="" href="nmds.html"><span class="header-section-number">24</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
-<li><a class="" href="nmds2.html"><span class="header-section-number">25</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="dcaordgraf.html"><span class="header-section-number">24</span> R Modulo 13 - Gráficos de ordenação e DCA</a></li>
+<li><a class="" href="nmds.html"><span class="header-section-number">25</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="nmds2.html"><span class="header-section-number">26</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="marrisa.html"><span class="header-section-number">27</span> R Modulo 15 - Comparações multivariadas</a></li>
 <li class="book-part">VI. INFORMAÇÕES GERAIS</li>
-<li><a class="" href="nomes.html"><span class="header-section-number">26</span> Nomenclatura das matrizes em AMD</a></li>
+<li><a class="" href="nomes.html"><span class="header-section-number">28</span> Nomenclatura das matrizes em AMD</a></li>
 <li><a class="" href="bibliografia-geral.html">Bibliografia Geral</a></li>
 </ul>
 
@@ -244,25 +246,49 @@ Figura 20.4: <em>Hoplias malabaricus</em>, espécie que cresce para se tornar um
 <h2>
 <span class="header-section-number">20.2</span> Organização básica<a class="anchor" aria-label="anchor" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-12"><i class="fas fa-link"></i></a>
 </h2>
+<div id="pacotes-do-módulo-8" class="section level3" number="20.2.1">
+<h3>
+<span class="header-section-number">20.2.1</span> Pacotes do módulo<a class="anchor" aria-label="anchor" href="#pacotes-do-m%C3%B3dulo-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>Instalando os pacotes necessários para esse módulo</p>
 <div class="sourceCode" id="cb501"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#install.packages("openxlsx")</span></span>
+<span><span class="co">#install.packages("moments")</span></span>
+<span><span class="co">#install.packages("matrixStats")</span></span>
+<span><span class="co">#install.packages("gt")</span></span>
+<span><span class="co">#install.packages("knitr")</span></span>
+<span><span class="co">#install.packages("kableExtra")</span></span>
+<span><span class="co">#install.packages("tibble")</span></span></code></pre></div>
+<div id="limpando-a-memória-8" class="section level4 unnumbered">
+<h4>Limpando a memória<a class="anchor" aria-label="anchor" href="#limpando-a-mem%C3%B3ria-8"><i class="fas fa-link"></i></a>
+</h4>
+<div class="sourceCode" id="cb502"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span> <span class="co">#apaga os graficos, se houver algum</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span>all<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="co">#limpa a memória</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"\014"</span><span class="op">)</span> <span class="co">#limpa o console</span></span></code></pre></div>
-<p>Instalando os pacotes necessários para esse módulo</p>
-<div class="sourceCode" id="cb502"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"openxlsx"</span><span class="op">)</span> <span class="co">#importa arquivos do excel</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"moments"</span><span class="op">)</span> <span class="co">#calcula assimetria e curtose dos dados</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"matrixStats"</span><span class="op">)</span> <span class="co">#fornece funções rápidas para a estatística de matrizes</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"gt"</span><span class="op">)</span> <span class="co">#ferramenta para criação de tabelas bonitas e personalizáveis</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"\014"</span><span class="op">)</span> <span class="co">#limpa o console </span></span>
+<span><span class="co">#options(scipen = 999) #sem notação científica</span></span></code></pre></div>
+</div>
+<div id="definindo-diretório-de-trabalho-5" class="section level4 unnumbered">
+<h4>Definindo Diretório de trabalho<a class="anchor" aria-label="anchor" href="#definindo-diret%C3%B3rio-de-trabalho-5"><i class="fas fa-link"></i></a>
+</h4>
 <p>Agora vamos <strong>definir o diretório de trabalho</strong>. Esse código é usado para obter e definir o diretório de trabalho atual no R. O comando <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> retorna o caminho do diretório onde o R está lendo e salvando arquivos. O comando <code><a href="https://rdrr.io/r/base/getwd.html">setwd()</a></code> muda esse diretório de trabalho para o caminho especificado entre aspas. No seu caso, você deve ajustar o caminho para o seu próprio diretório de trabalho. <strong>Lembre de usar a barra “/” entre os diretórios. E não a contra-barra “\”.</strong></p>
 <p>Definindo o diretório de trabalho e installando os pacotes necessários:</p>
 <div class="sourceCode" id="cb503"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">setwd</a></span><span class="op">(</span><span class="st">"C:/Seu/Diretório/De/Trabalho"</span><span class="op">)</span></span></code></pre></div>
-<div id="importando-a-planilha-9" class="section level3" number="20.2.1">
-<h3>
-<span class="header-section-number">20.2.1</span> Importando a planilha<a class="anchor" aria-label="anchor" href="#importando-a-planilha-9"><i class="fas fa-link"></i></a>
-</h3>
+</div>
+</div>
+</div>
+<div id="importando-a-planilha-9" class="section level2" number="20.3">
+<h2>
+<span class="header-section-number">20.3</span> Importando a planilha<a class="anchor" aria-label="anchor" href="#importando-a-planilha-9"><i class="fas fa-link"></i></a>
+</h2>
+<div class="infobox2 stopred">
+<div class="center">
+<p><span style="color:white"><strong>ATENÇÃO</strong></span></p>
+</div>
+<p>Os links para baixar as planilhas necessárias para repetir esse tutorial podem ser encontrados na seção <a href="bases.html#arqs">Arquivos disponíveis</a> do Capítulo <a href="bases.html#bases">Bases de dados</a>.</p>
+</div>
 <p>Note que o símbolo <span style="color:green"><code>#</code></span> em programação R significa que o texto que vem depois dele é um comentário e não será executado pelo programa. Isso é útil para explicar o código ou deixar anotações.<br>
 - Ajuste a primeira linha do código abaixo para refletir <span style="color:blue">“C:/Seu/Diretório/De/Trabalho/Planilha.xlsx”</span>.<br>
 - Ajuste o parâmetro <code>sheet = "Sheet1"</code> para refletir a aba correta do arquivo .xlsx a ser importado.</p>
@@ -270,7 +296,7 @@ Figura 20.4: <em>Hoplias malabaricus</em>, espécie que cresce para se tornar um
 SESSION -&gt; SET WORKING DIRECTORY -&gt; CHOOSE DIRECTORY</p>
 <div class="sourceCode" id="cb504"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ycphs.github.io/openxlsx/index.html">openxlsx</a></span><span class="op">)</span></span>
-<span><span class="va">m_bruta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06c-peixes.xlsx"</span>,</span>
+<span><span class="va">m_bruta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"matrizes/ppbio06c-peixes.xlsx"</span>,</span>
 <span>                   rowNames <span class="op">=</span> <span class="cn">T</span>, colNames <span class="op">=</span> <span class="cn">T</span>,</span>
 <span>                   sheet <span class="op">=</span> <span class="st">"Sheet1"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span></span>
@@ -324,20 +350,15 @@ SESSION -&gt; SET WORKING DIRECTORY -&gt; CHOOSE DIRECTORY</p>
 ## S-R-CT1        0      194       55        0        0
 ## S-R-CP1        0       19        0        0        0
 ## S-A-TA1        0       23        1       13        0</code></pre>
-</div>
-</div>
-<div id="reset-point-1" class="section level2" number="20.3">
-<h2>
-<span class="header-section-number">20.3</span> Reset point<a class="anchor" aria-label="anchor" href="#reset-point-1"><i class="fas fa-link"></i></a>
-</h2>
-<div class="greeting message" style="color: green;">
-<p><span style="color:red">ATENÇÃO</span> Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</p>
-</div>
+<p>:::
+::::: {#502reinicio .infobox2 .stopred data-latex=““}
+## REINÍCIO {.unnumbered}
+::: {.center data-latex=”“}
+<span style="color:white">Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</span>
+:::
+:::::</p>
 <div class="sourceCode" id="cb506"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co">#m_bruta &lt;- (m_bruta)   # &lt;1&gt;</span></span></code></pre></div>
-<ol style="list-style-type: decimal">
-<li>Aqui usaremos as matrizes relativizadas/transformadas/particionadas, etc</li>
-</ol>
+<code class="sourceCode R"><span><span class="co">#m_bruta &lt;- (m_bruta)</span></span></code></pre></div>
 <p>Podemos exibir a planilha depois de ter sido importada para o ambiente R/RStudio usando as funções <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code>, <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> ou <code><a href="https://rdrr.io/r/utils/head.html">head()</a></code>. Note que essas funções são case-sensitive. A função <code>ignore.case()</code> é uma função do pacote stringr que modifica um padrão para que ele não considere o caso das letras nas correspondências. Por exemplo, se você quiser encontrar todas as ocorrências da letra “a” em um vetor de caracteres, independente de ser “A” ou “a”, você pode usar essa função.</p>
 <div class="sourceCode" id="cb507"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#View(m_bruta)</span></span>
@@ -2049,10 +2070,10 @@ LEGENDRE, P.; LEGENDRE, L. <strong>Numerical Ecology</strong>. 2nd English ed ed
 </li>
 <li><a class="nav-link" href="#sobre-os-dados-do-ppbio-3"><span class="header-section-number">20.1</span> Sobre os dados do PPBio</a></li>
 <li>
-<a class="nav-link" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-12"><span class="header-section-number">20.2</span> Organização básica</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#importando-a-planilha-9"><span class="header-section-number">20.2.1</span> Importando a planilha</a></li></ul>
+<a class="nav-link" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-12"><span class="header-section-number">20.2</span> Organização básica</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#pacotes-do-m%C3%B3dulo-8"><span class="header-section-number">20.2.1</span> Pacotes do módulo</a></li></ul>
 </li>
 <li>
-<a class="nav-link" href="#reset-point-1"><span class="header-section-number">20.3</span> Reset point</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#tamanho-da-matriz-1"><span class="header-section-number">20.3.1</span> Tamanho da matriz</a></li></ul>
+<a class="nav-link" href="#importando-a-planilha-9"><span class="header-section-number">20.3</span> Importando a planilha</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#tamanho-da-matriz-1"><span class="header-section-number">20.3.1</span> Tamanho da matriz</a></li></ul>
 </li>
 <li><a class="nav-link" href="#c%C3%A1lculo-de-matriz-de-dist%C3%A2ncias-euclidiana-euclid"><span class="header-section-number">20.4</span> Cálculo de matriz de distâncias Euclidiana (euclid)</a></li>
 <li><a class="nav-link" href="#calculando-o-centr%C3%B3ide-da-matriz-de-dist%C3%A2ncias-euclid"><span class="header-section-number">20.5</span> Calculando o centróide da matriz de distâncias euclid</a></li>
@@ -2090,7 +2111,7 @@ LEGENDRE, P.; LEGENDRE, L. <strong>Numerical Ecology</strong>. 2nd English ed ed
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 13/08/2026 12:55:22.</p>
+    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 15/09/2026 12:34:34.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

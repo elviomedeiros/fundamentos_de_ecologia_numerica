@@ -108,10 +108,12 @@
 <li><a class="" href="upgma.html"><span class="header-section-number">21</span> R Módulo 11.1 - Análise de Classificação Hierárquica - SAHN</a></li>
 <li><a class="" href="kmeans.html"><span class="header-section-number">22</span> R Módulo 11.2 - Análise de Classificação Não-hierárquica - K-Means</a></li>
 <li><a class="" href="pca.html"><span class="header-section-number">23</span> R Módulo 12 - Análise de Componentes Principais - PCA</a></li>
-<li><a class="" href="nmds.html"><span class="header-section-number">24</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
-<li><a class="" href="nmds2.html"><span class="header-section-number">25</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="dcaordgraf.html"><span class="header-section-number">24</span> R Modulo 13 - Gráficos de ordenação e DCA</a></li>
+<li><a class="" href="nmds.html"><span class="header-section-number">25</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="nmds2.html"><span class="header-section-number">26</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="marrisa.html"><span class="header-section-number">27</span> R Modulo 15 - Comparações multivariadas</a></li>
 <li class="book-part">VI. INFORMAÇÕES GERAIS</li>
-<li><a class="" href="nomes.html"><span class="header-section-number">26</span> Nomenclatura das matrizes em AMD</a></li>
+<li><a class="" href="nomes.html"><span class="header-section-number">28</span> Nomenclatura das matrizes em AMD</a></li>
 <li><a class="" href="bibliografia-geral.html">Bibliografia Geral</a></li>
 </ul>
 
@@ -1596,39 +1598,39 @@ np**= 96
 <span>  output <span class="op">=</span> <span class="cn">F</span>,</span>
 <span>  lty <span class="op">=</span> <span class="st">"blank"</span>,</span>
 <span>  fill <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"skyblue"</span>, <span class="st">"pink1"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code>## INFO [2026-08-13 12:56:26] $x
-## INFO [2026-08-13 12:56:26] list(G1, G2)
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $category.names
-## INFO [2026-08-13 12:56:26] c("G1", "G2")
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $filename
-## INFO [2026-08-13 12:56:26] [1] "fig-venn_diagramm2.png"
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $height
-## INFO [2026-08-13 12:56:26] [1] 3000
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $width
-## INFO [2026-08-13 12:56:26] [1] 3000
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $resolution
-## INFO [2026-08-13 12:56:26] [1] 500
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $disable.logging
-## INFO [2026-08-13 12:56:26] T
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $scaled
-## INFO [2026-08-13 12:56:26] T
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $output
-## INFO [2026-08-13 12:56:26] F
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $lty
-## INFO [2026-08-13 12:56:26] [1] "blank"
-## INFO [2026-08-13 12:56:26] 
-## INFO [2026-08-13 12:56:26] $fill
-## INFO [2026-08-13 12:56:26] c("skyblue", "pink1")
-## INFO [2026-08-13 12:56:26]</code></pre>
+<pre><code>## INFO [2026-09-15 12:35:37] $x
+## INFO [2026-09-15 12:35:37] list(G1, G2)
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $category.names
+## INFO [2026-09-15 12:35:37] c("G1", "G2")
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $filename
+## INFO [2026-09-15 12:35:37] [1] "fig-venn_diagramm2.png"
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $height
+## INFO [2026-09-15 12:35:37] [1] 3000
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $width
+## INFO [2026-09-15 12:35:37] [1] 3000
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $resolution
+## INFO [2026-09-15 12:35:37] [1] 500
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $disable.logging
+## INFO [2026-09-15 12:35:37] T
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $scaled
+## INFO [2026-09-15 12:35:37] T
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $output
+## INFO [2026-09-15 12:35:37] F
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $lty
+## INFO [2026-09-15 12:35:37] [1] "blank"
+## INFO [2026-09-15 12:35:37] 
+## INFO [2026-09-15 12:35:37] $fill
+## INFO [2026-09-15 12:35:37] c("skyblue", "pink1")
+## INFO [2026-09-15 12:35:37]</code></pre>
 <div class="sourceCode" id="cb432"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">overlap</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/VennDiagram/man/calculate.overlap.html">calculate.overlap</a></span><span class="op">(</span><span class="va">over</span><span class="op">)</span></span>
 <span><span class="va">overlap</span></span>
@@ -2100,7 +2102,7 @@ R STUDIO TEAM. <strong>RStudio: Integrated Development Environment for R</strong
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
 
   <div class="col-12 col-md-6 mt-3">
-    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 13/08/2026 12:55:22.</p>
+    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 15/09/2026 12:34:34.</p>
   </div>
 
   <div class="col-12 col-md-6 mt-3">

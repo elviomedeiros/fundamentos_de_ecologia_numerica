@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title> 24 R Modulo 13 - Gráficos de ordenação e DCA | Fundamentos de Ecologia Numérica</title>
+<meta name="author" content="Prof. Elvio S. F. Medeiros">
+<meta name="author" content="Laboratório de Ecologia">
+<meta name="author" content="Universidade Estadual da Paraíba">
+<meta name="author" content="Campus V, João Pessoa, PB">
+<meta name="description" content='Apresentação   24.1 Organização básica dev.off() #apaga os graficos, se houver algum rm(list=ls(all=TRUE)) #limpa a memória cat("\014") #limpa o console Instalando os pacotes necessários para esse...'>
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content=" 24 R Modulo 13 - Gráficos de ordenação e DCA | Fundamentos de Ecologia Numérica">
+<meta property="og:type" content="book">
+<meta property="og:description" content='Apresentação   24.1 Organização básica dev.off() #apaga os graficos, se houver algum rm(list=ls(all=TRUE)) #limpa a memória cat("\014") #limpa o console Instalando os pacotes necessários para esse...'>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content=" 24 R Modulo 13 - Gráficos de ordenação e DCA | Fundamentos de Ecologia Numérica">
+<meta name="twitter:description" content='Apresentação   24.1 Organização básica dev.off() #apaga os graficos, se houver algum rm(list=ls(all=TRUE)) #limpa a memória cat("\014") #limpa o console Instalando os pacotes necessários para esse...'>
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="libs/kePrint-0.0.1/kePrint.js"></script><link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="libs/rglWebGL-binding-1.3.36/rglWebGL.js"></script><link href="libs/rglwidgetClass-1.3.36/rgl.css" rel="stylesheet">
+<script src="libs/rglwidgetClass-1.3.36/rglClass.src.js"></script><script src="libs/rglwidgetClass-1.3.36/utils.src.js"></script><script src="libs/rglwidgetClass-1.3.36/buffer.src.js"></script><script src="libs/rglwidgetClass-1.3.36/subscenes.src.js"></script><script src="libs/rglwidgetClass-1.3.36/shaders.src.js"></script><script src="libs/rglwidgetClass-1.3.36/shadersrc.src.js"></script><script src="libs/rglwidgetClass-1.3.36/textures.src.js"></script><script src="libs/rglwidgetClass-1.3.36/projection.src.js"></script><script src="libs/rglwidgetClass-1.3.36/mouse.src.js"></script><script src="libs/rglwidgetClass-1.3.36/init.src.js"></script><script src="libs/rglwidgetClass-1.3.36/pieces.src.js"></script><script src="libs/rglwidgetClass-1.3.36/draw.src.js"></script><script src="libs/rglwidgetClass-1.3.36/controls.src.js"></script><script src="libs/rglwidgetClass-1.3.36/selection.src.js"></script><script src="libs/rglwidgetClass-1.3.36/rglTimer.src.js"></script><script src="libs/rglwidgetClass-1.3.36/pretty.src.js"></script><script src="libs/rglwidgetClass-1.3.36/axes.src.js"></script><script src="libs/rglwidgetClass-1.3.36/animation.src.js"></script><script src="libs/CanvasMatrix4-1.3.36/CanvasMatrix.src.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+          margin-bottom: 1em;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB">Fundamentos de Ecologia Numérica</a>:
+        <small class="text-muted">Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Fundamentos de Ecologia Numérica</a></li>
+<li><a class="" href="motiv.html">Motivação</a></li>
+<li><a class="" href="plano.html">Plano de estudo</a></li>
+<li><a class="" href="org.html">Organização do livro</a></li>
+<li><a class="" href="estudar.html">Como estudar por esse livro?</a></li>
+<li><a class="" href="cita.html">Como citar esse livro</a></li>
+<li><a class="" href="download.html">Download da versão impressa</a></li>
+<li class="book-part">I. INTRODUÇÃO</li>
+<li><a class="" href="ferram.html"><span class="header-section-number">1</span> Ferramentas</a></li>
+<li><a class="" href="rrstu.html"><span class="header-section-number">2</span> Introdução ao R/RStudio</a></li>
+<li class="book-part">II. TEORIA</li>
+<li><a class="" href="amd.html"><span class="header-section-number">3</span> Teoria 1 - Introdução à Análise Multivariada de Dados (AMD)</a></li>
+<li><a class="" href="tiposE.html"><span class="header-section-number">4</span> Teoria 2 - Tipos de dados usados em AMD</a></li>
+<li><a class="" href="reltrnsT.html"><span class="header-section-number">5</span> Teoria 3 - Relativizações e transformações de dados</a></li>
+<li class="book-part">III. BASES DE DADOS</li>
+<li><a class="" href="bases.html"><span class="header-section-number">6</span> Bases de dados. Dados do PPBio Semiárido</a></li>
+<li><a class="" href="basepeixes.html"><span class="header-section-number">7</span> Base de dados I - Peixes</a></li>
+<li><a class="" href="basehab.html"><span class="header-section-number">8</span> Base de dados II - Habitat</a></li>
+<li class="book-part">IV. ESTATÍSTICAS DESCRITIVAS</li>
+<li><a class="" href="tiposR.html"><span class="header-section-number">9</span> R Módulo 1 - Sintaxe e Tipos de dados no R</a></li>
+<li><a class="" href="xls.html"><span class="header-section-number">10</span> R Módulo 2 - Importando planilhas de dados</a></li>
+<li><a class="" href="norm.html"><span class="header-section-number">11</span> R Módulo 3 - Estatísticas descritivas e normalidade</a></li>
+<li><a class="" href="testes.html"><span class="header-section-number">12</span> R Módulo 4 - Testes estatísticos</a></li>
+<li><a class="" href="correg.html"><span class="header-section-number">13</span> R Módulo 5 - Correlação e Regressão</a></li>
+<li><a class="" href="regmul.html"><span class="header-section-number">14</span> R Módulo 6 - Regressão múltipla</a></li>
+<li><a class="" href="mlgs.html"><span class="header-section-number">15</span> R Módulo 7 - Modelos lineares generalizados (GLMs)</a></li>
+<li><a class="" href="estrcom.html"><span class="header-section-number">16</span> R Módulo 8.1 - Estrutura da comunidade</a></li>
+<li><a class="" href="partdiv.html"><span class="header-section-number">17</span> R Modulo 8.2 - Decomposição da diversidade</a></li>
+<li><a class="" href="estrhab.html"><span class="header-section-number">18</span> R Módulo 9 - Estrutura do habitat</a></li>
+<li class="book-part">V. ANÁLISES MULTIVARIADAS</li>
+<li><a class="" href="reltrns.html"><span class="header-section-number">19</span> R Modulo 10.1 - Relativizações e transformações</a></li>
+<li><a class="" href="outcentr.html"><span class="header-section-number">20</span> R Módulo 10.2 - Análise de outliers baseada no desvio padrão do centróide</a></li>
+<li><a class="" href="upgma.html"><span class="header-section-number">21</span> R Módulo 11.1 - Análise de Classificação Hierárquica - SAHN</a></li>
+<li><a class="" href="kmeans.html"><span class="header-section-number">22</span> R Módulo 11.2 - Análise de Classificação Não-hierárquica - K-Means</a></li>
+<li><a class="" href="pca.html"><span class="header-section-number">23</span> R Módulo 12 - Análise de Componentes Principais - PCA</a></li>
+<li><a class="active" href="dcaordgraf.html"><span class="header-section-number">24</span> R Modulo 13 - Gráficos de ordenação e DCA</a></li>
+<li><a class="" href="nmds.html"><span class="header-section-number">25</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="nmds2.html"><span class="header-section-number">26</span> R Modulo 13.2 - Análise de Ordenação - NMDS</a></li>
+<li><a class="" href="marrisa.html"><span class="header-section-number">27</span> R Modulo 15 - Comparações multivariadas</a></li>
+<li class="book-part">VI. INFORMAÇÕES GERAIS</li>
+<li><a class="" href="nomes.html"><span class="header-section-number">28</span> Nomenclatura das matrizes em AMD</a></li>
+<li><a class="" href="bibliografia-geral.html">Bibliografia Geral</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="dcaordgraf" class="section level1" number="24">
+<h1>
+<span class="header-section-number"> 24</span> R Modulo 13 - Gráficos de ordenação e DCA<a class="anchor" aria-label="anchor" href="#dcaordgraf"><i class="fas fa-link"></i></a>
+</h1>
+<div id="apresentação-19" class="section level3 unnumbered">
+<h3>Apresentação<a class="anchor" aria-label="anchor" href="#apresenta%C3%A7%C3%A3o-19"><i class="fas fa-link"></i></a>
+</h3>
+</div>
+<div id="organização-básica-16" class="section level2" number="24.1">
+<h2>
+<span class="header-section-number">24.1</span> Organização básica<a class="anchor" aria-label="anchor" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-16"><i class="fas fa-link"></i></a>
+</h2>
+<div class="sourceCode" id="cb651"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html">dev.off</a></span><span class="op">(</span><span class="op">)</span> <span class="co">#apaga os graficos, se houver algum</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span>all<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="co">#limpa a memória</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html">cat</a></span><span class="op">(</span><span class="st">"\014"</span><span class="op">)</span> <span class="co">#limpa o console</span></span></code></pre></div>
+<p>Instalando os pacotes necessários para esse módulo</p>
+<div class="sourceCode" id="cb652"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"vegan3d"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"geometry"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op">(</span><span class="st">"magick"</span><span class="op">)</span></span></code></pre></div>
+<p>Agora vamos <strong>definir o diretório de trabalho</strong>. Esse código é usado para obter e definir o diretório de trabalho atual no R. O comando <code><a href="https://rdrr.io/r/base/getwd.html">getwd()</a></code> retorna o caminho do diretório onde o R está lendo e salvando arquivos. O comando <code><a href="https://rdrr.io/r/base/getwd.html">setwd()</a></code> muda esse diretório de trabalho para o caminho especificado entre aspas. No seu caso, você deve ajustar o caminho para o seu próprio diretório de trabalho. <strong>Lembre de usar a barra “/” entre os diretórios. E não a contra-barra “\”.</strong></p>
+<p>Definindo o diretório de trabalho e installando os pacotes necessários:</p>
+<div class="sourceCode" id="cb653"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">setwd</a></span><span class="op">(</span><span class="st">"C:/Seu/Diretório/De/Trabalho"</span><span class="op">)</span></span></code></pre></div>
+<div id="sobre-os-dados-do-ppbio-7" class="section level3" number="24.1.1">
+<h3>
+<span class="header-section-number">24.1.1</span> Sobre os dados do PPBio<a class="anchor" aria-label="anchor" href="#sobre-os-dados-do-ppbio-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>A planilha <code>ppbio</code> contém os dados de abundância de espécies em diferentes unidades amostrais (UA’s). A base teórica dos dados do PPBio para o presente estudo pode ser vista em <a href="www.quarto.com">Base Teórica</a>. Leia antes de prosseguir.</p>
+</div>
+<div id="a-planilha-ppbio-grupos" class="section level3" number="24.1.2">
+<h3>
+<span class="header-section-number">24.1.2</span> A planilha PPBio Grupos<a class="anchor" aria-label="anchor" href="#a-planilha-ppbio-grupos"><i class="fas fa-link"></i></a>
+</h3>
+<p>Para esse módulo também usaremos a planilha <code>ppbio06-grupos</code>. Esta é uma <strong>tabela de agrupamentos</strong>, guardados no arquivo <code>ppbio06-grupos.xlsx</code>, que traz os agrupamentos das UA’s definidos <em>a priori</em> no delineamento amostral do PPBio. Essa tabela contem as ~26 localidades (UAs) em períodos diferentes (linhas) x ~5 tipos de grupos aos quais cada UA foi atribuida (colunas) (dados publicados por <span class="citation">(<a href="#ref-RN2491"><strong>RN2491?</strong></a>)</span>). As bases teóricas dos dados do PPBio para o presente estudo pode ser vista em <a href="www.quarto.com">Base Teórica</a>. Leia antes de prosseguir.</p>
+</div>
+<div id="importando-as-planilhas" class="section level3" number="24.1.3">
+<h3>
+<span class="header-section-number">24.1.3</span> Importando as planilhas<a class="anchor" aria-label="anchor" href="#importando-as-planilhas"><i class="fas fa-link"></i></a>
+</h3>
+<p>Note que o símbolo <span style="color:green"><code>#</code></span> em programação R significa que o texto que vem depois dele é um comentário e não será executado pelo programa. Isso é útil para explicar o código ou deixar anotações.<br>
+- Ajuste a primeira linha do código abaixo para refletir <span style="color:blue">“C:/Seu/Diretório/De/Trabalho/Planilha.xlsx”</span>.<br>
+- Ajuste o parâmetro <code>sheet = ""</code> para refletir a aba correta do arquivo .xlsx a ser importado.</p>
+<div id="hello" class="greeting message" style="color: green;">
+<p><span style="color:red">ATENÇÃO</span>
+Para a matriz de peixes, escolha a aba “peixesp” da tabela de agrupamentos ´ppbio06-grupos.xlsx´; para a matriz de bentos, escolha a aba “bentos” da tabela de agrupamentos, e assim por diante.</p>
+</div>
+<p>Alternativamente você pode ir na barra de tarefas e escolhes as opções:<br>
+SESSION -&gt; SET WORKING DIRECTORY -&gt; CHOOSE DIRECTORY</p>
+<div class="sourceCode" id="cb654"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://ycphs.github.io/openxlsx/index.html">openxlsx</a></span><span class="op">)</span></span>
+<span><span class="va">ppbio</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06p-peixes.xlsx"</span>,</span>
+<span>                   rowNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   colNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   sheet <span class="op">=</span> <span class="st">"Sheet1"</span><span class="op">)</span></span>
+<span><span class="va">t_grps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06-grupos.xlsx"</span>,</span>
+<span>                   rowNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   colNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   sheet <span class="op">=</span> <span class="st">"peixesp"</span><span class="op">)</span></span>
+<span><span class="va">m_hab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/openxlsx/man/read.xlsx.html">read.xlsx</a></span><span class="op">(</span><span class="st">"D:/Elvio/OneDrive/Disciplinas/_EcoNumerica/5.Matrizes/ppbio06p-amb.xlsx"</span>,</span>
+<span>                   rowNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   colNames <span class="op">=</span> <span class="cn">T</span>,</span>
+<span>                   sheet <span class="op">=</span> <span class="st">"ano1"</span><span class="op">)</span></span>
+<span><span class="va">ppbio</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,<span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span> <span class="co">#[1:5,1:5] mostra apenas as linhas e colunas de 1 a 5.</span></span>
+<span><span class="va">t_grps</span></span></code></pre></div>
+<pre><code>##         ap-davis as-bimac as-fasci ch-bimac ci-ocela
+## S-R-CT1        0      194       55        0        0
+## S-R-CP1        0       19        0        0        0
+## S-A-TA1        0       23        1       13        0
+## S-R-CT2        0      142        3        3        0
+## S-R-CP2        0        5        1        0       40
+##           area ambiente UA coleta
+## S-R-CT1 Serido      rio CT      1
+## S-R-CP1 Serido      rio CP      1
+## S-A-TA1 Serido    acude TA      1
+## S-R-CT2 Serido      rio CT      2
+## S-R-CP2 Serido      rio CP      2
+## S-A-TA2 Serido    acude TA      2
+## S-R-CT3 Serido      rio CT      3
+## S-R-CP3 Serido      rio CP      3
+## S-A-TA3 Serido    acude TA      3
+## S-R-CT4 Serido      rio CT      4
+## S-R-CP4 Serido      rio CP      4
+## S-A-TA4 Serido    acude TA      4
+## B-A-MU1 Buique    acude MU      1
+## B-A-GU1 Buique    acude GU      1
+## B-R-PC2 Buique      rio PC      2
+## B-A-MU2 Buique    acude MU      2
+## B-A-GU2 Buique    acude GU      2
+## B-R-PC3 Buique      rio PC      3
+## B-A-MU3 Buique    acude MU      3
+## B-A-GU3 Buique    acude GU      3
+## B-R-PC4 Buique      rio PC      4
+## B-A-MU4 Buique    acude MU      4
+## B-A-GU4 Buique    acude GU      4</code></pre>
+</div>
+</div>
+<div id="reinício-1-2" class="section level2" number="24.2">
+<h2>
+<span class="header-section-number">24.2</span> REINÍCIO 1<a class="anchor" aria-label="anchor" href="#rein%C3%ADcio-1-2"><i class="fas fa-link"></i></a>
+</h2>
+<div id="hello" class="greeting message" style="color: green;">
+<p><span style="color:red">ATENÇÃO</span> Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</p>
+</div>
+<div class="sourceCode" id="cb656"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m_bruta</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ppbio</span><span class="op">)</span>   <span class="co"># &lt;1&gt;</span></span></code></pre></div>
+<ol style="list-style-type: decimal">
+<li>Aqui usaremos as matrizes relativizadas/transformadas/particionadas, etc</li>
+</ol>
+<p>Podemos exibir a planilha depois de ter sido importada para o ambiente R/RStudio usando as funções <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code>, <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> ou <code><a href="https://rdrr.io/r/utils/head.html">head()</a></code>. Note que essas funções são case-sensitive. A função <code>ignore.case()</code> é uma função do pacote stringr que modifica um padrão para que ele não considere o caso das letras nas correspondências. Por exemplo, se você quiser encontrar todas as ocorrências da letra “a” em um vetor de caracteres, independente de ser “A” ou “a”, você pode usar essa função.</p>
+<div id="relativizando-e-transformando" class="section level3" number="24.2.1">
+<h3>
+<span class="header-section-number">24.2.1</span> Relativizando e transformando<a class="anchor" aria-label="anchor" href="#relativizando-e-transformando"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb657"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://vegandevs.github.io/vegan/">vegan</a></span><span class="op">)</span></span>
+<span><span class="va">m_trns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html">asin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/decostand.html">decostand</a></span><span class="op">(</span><span class="va">m_bruta</span>,</span>
+<span>                               method<span class="op">=</span><span class="st">"total"</span>, MARGIN <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#m_trns &lt;- sqrt(m_trab)</span></span></code></pre></div>
+</div>
+</div>
+<div id="reinício-2-1" class="section level2" number="24.3">
+<h2>
+<span class="header-section-number">24.3</span> REINÍCIO 2<a class="anchor" aria-label="anchor" href="#rein%C3%ADcio-2-1"><i class="fas fa-link"></i></a>
+</h2>
+<div id="hello" class="greeting message" style="color: green;">
+<p><span style="color:red">ATENÇÃO</span> Aqui substitui-se uma nova matriz de dados, relativizada e/ou transformada, pela matriz de trabalho inicial.</p>
+</div>
+<div class="sourceCode" id="cb658"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m_trab</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">m_bruta</span><span class="op">)</span>   <span class="co"># &lt;1&gt;</span></span></code></pre></div>
+<ol style="list-style-type: decimal">
+<li>Aqui usaremos as matrizes relativizadas/transformadas/particionadas, etc</li>
+</ol>
+</div>
+<div id="dca" class="section level2" number="24.4">
+<h2>
+<span class="header-section-number">24.4</span> DCA<a class="anchor" aria-label="anchor" href="#dca"><i class="fas fa-link"></i></a>
+</h2>
+<p><a href="https://www.davidzeleny.net/anadat-r/doku.php/en:ordiagrams_examples" class="uri">https://www.davidzeleny.net/anadat-r/doku.php/en:ordiagrams_examples</a></p>
+<div class="sourceCode" id="cb659"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span> <span class="op">(</span><span class="va"><a href="https://vegandevs.github.io/vegan/">vegan</a></span><span class="op">)</span></span>
+<span><span class="co">#veg.data &lt;- read.delim ('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/vltava-spe.txt', row.names = 1)</span></span>
+<span><span class="co">#env.data &lt;- read.delim ('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/vltava-env.txt')</span></span>
+<span><span class="va">com.data</span> <span class="op">&lt;-</span> <span class="va">m_trab</span></span>
+<span><span class="va">env.data</span> <span class="op">&lt;-</span> <span class="va">t_grps</span></span>
+<span><span class="va">env.data</span></span>
+<span><span class="co">#env.data &lt;- within(env.data, ambiente &lt;- factor(ambiente, labels = c(1,2)))</span></span>
+<span><span class="co">#lvs &lt;- factor(env.data$area, labels = c(2,1))</span></span>
+<span><span class="va">grp</span> <span class="op">&lt;-</span> <span class="va">env.data</span><span class="op">$</span><span class="va">area</span></span>
+<span><span class="va">env.data</span><span class="op">$</span><span class="va">lvs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">env.data</span><span class="op">$</span><span class="va">area</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="co">#adiciona uma coluna chamada levels</span></span>
+<span><span class="va">env.data</span><span class="op">$</span><span class="va">lvs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html">as.character</a></span><span class="op">(</span><span class="va">env.data</span><span class="op">$</span><span class="va">lvs</span><span class="op">)</span><span class="op">)</span> <span class="co">#lvs como numeros</span></span>
+<span><span class="va">lvs</span> <span class="op">&lt;-</span> <span class="va">env.data</span><span class="op">$</span><span class="va">lvs</span></span>
+<span></span>
+<span><span class="va">DCA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/decorana.html">decorana</a></span><span class="op">(</span><span class="va">com.data</span><span class="op">)</span></span>
+<span><span class="va">DCA</span></span>
+<span><span class="co">#summary(DCA) não funciona mais</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/scores.html">scores</a></span><span class="op">(</span><span class="va">DCA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/weights.html">weights</a></span><span class="op">(</span><span class="va">DCA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">DCA</span>, choices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span><span class="op">)</span>, display <span class="op">=</span> <span class="st">"sites"</span>, type <span class="op">=</span> <span class="st">"text"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">DCA</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##           area ambiente UA coleta
+## S-R-CT1 Serido      rio CT      1
+## S-R-CP1 Serido      rio CP      1
+## S-A-TA1 Serido    acude TA      1
+## S-R-CT2 Serido      rio CT      2
+## S-R-CP2 Serido      rio CP      2
+## S-A-TA2 Serido    acude TA      2
+## S-R-CT3 Serido      rio CT      3
+## S-R-CP3 Serido      rio CP      3
+## S-A-TA3 Serido    acude TA      3
+## S-R-CT4 Serido      rio CT      4
+## S-R-CP4 Serido      rio CP      4
+## S-A-TA4 Serido    acude TA      4
+## B-A-MU1 Buique    acude MU      1
+## B-A-GU1 Buique    acude GU      1
+## B-R-PC2 Buique      rio PC      2
+## B-A-MU2 Buique    acude MU      2
+## B-A-GU2 Buique    acude GU      2
+## B-R-PC3 Buique      rio PC      3
+## B-A-MU3 Buique    acude MU      3
+## B-A-GU3 Buique    acude GU      3
+## B-R-PC4 Buique      rio PC      4
+## B-A-MU4 Buique    acude MU      4
+## B-A-GU4 Buique    acude GU      4
+## 
+## Call:
+## decorana(veg = com.data) 
+## 
+## Detrended correspondence analysis with 26 segments.
+## Rescaling of axes with 4 iterations.
+## Total inertia (scaled Chi-square): 3.8345 
+## 
+##                        DCA1   DCA2   DCA3    DCA4
+## Eigenvalues          0.6772 0.3542 0.3524 0.22035
+## Additive Eigenvalues 0.6772 0.3520 0.3686 0.21920
+## Decorana values      0.7171 0.3430 0.1673 0.03794
+## Axis lengths         4.1449 3.2131 2.7721 1.76694
+## 
+##                DCA1         DCA2          DCA3        DCA4
+## S-R-CT1 -0.07216570  0.427832648  1.1807335788 -0.49669462
+## S-R-CP1 -0.13681087 -0.089812477  0.6019081418  0.50348078
+## S-A-TA1 -1.32309112  0.239877504  0.4913614806  0.32273329
+## S-R-CT2  0.28632577 -0.610759022  0.1301029364  0.19521337
+## S-R-CP2  0.14464202 -1.900141091 -0.5073054265  0.78998471
+## S-A-TA2 -2.14973260 -0.087604258 -0.0599233693  0.16712788
+## S-R-CT3  0.44782328 -0.731615965  0.0006179036 -0.35122057
+## S-R-CP3 -0.06338219 -1.420951274 -0.3064505048  1.16042906
+## S-A-TA3 -1.76443604  0.006795231  0.2285711522  0.27382310
+## S-R-CT4  1.28624339  0.040435121 -0.2199325317 -0.60651503
+## S-R-CP4  0.36341021 -1.562958336 -0.3315141692 -0.13615590
+## S-A-TA4 -1.69376866  0.088876886  0.3038423823  0.26594763
+## B-A-MU1 -0.01583376  0.935907783 -1.3916276584 -0.46883578
+## B-A-GU1  1.23543649  0.241895347 -0.4334781285 -0.02174684
+## B-R-PC2  0.41491186  1.312988935  0.3480814060  0.32869812
+## B-A-MU2 -0.68988526  0.438438104 -0.2582691339 -0.02430791
+## B-A-GU2  1.94507898  0.050928374 -0.4917044451  0.16268004
+## B-R-PC3  0.56893463  0.996155146  0.8329764370  0.63486724
+## B-A-MU3 -0.84064152  0.284921378  0.0952716174  0.09123688
+## B-A-GU3  1.97350519 -0.031507454 -0.2198106772  0.09538355
+## B-R-PC4  1.10407898  0.729370515  1.3804736421  1.06400812
+## B-A-MU4 -0.39399608  0.205615954 -0.7979188549 -0.27082312
+## B-A-GU4  1.99521663 -0.056303605 -0.2147470718  0.17517539
+##  [1]  545   55   42  717  108  228 1144   68  501  436  104  684  208   25  185
+## [16]  186  161  371  762  535  156 1174  342</code></pre>
+<div class="inline-figure"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-393-1.png" alt="" width="672"></div>
+<p>A DCA é uma técnica de ordenação usada em ecologia para entender padrões em dados de abundância de espécies ou composição de comunidades. É uma forma avançada de análise de correspondência que corrige certos artefatos para proporcionar uma representação mais precisa das relações ecológicas.</p>
+<p>Resultados da DCA
+Informações Gerais:</p>
+<p>Call: Mostra a função que foi chamada e os dados usados (decorana(com.data)).
+Detrended correspondence analysis with 26 segments: A análise foi feita com 26 segmentos. Esse detrending ajuda a remover curvas artificiais dos dados.
+Rescaling of axes with 4 iterations: Os eixos foram reescalados em 4 iterações, o que ajuda a uniformizar a variância ao longo dos eixos.
+Total inertia (scaled Chi-square): 3.8345: A inércia total representa a variabilidade total nos dados. É uma medida da variação total explicada pelos dados.
+Eigenvalues e Outros Valores:</p>
+<p>Eigenvalues: São valores que indicam a quantidade de variação explicada por cada eixo da DCA. Quanto maior o eigenvalue, mais variação esse eixo explica.
+DCA1: 0.6772 (primeiro eixo)
+DCA2: 0.3542 (segundo eixo)
+DCA3: 0.3524 (terceiro eixo)
+DCA4: 0.22035 (quarto eixo)
+Additive Eigenvalues: Esses valores são usados para ajustar os eigenvalues principais. São ligeiramente diferentes dos eigenvalues, refletindo a soma acumulada de variações explicadas.
+DCA1: 0.6772
+DCA2: 0.3520
+DCA3: 0.3686
+DCA4: 0.21920
+Decorana values: Estes valores representam a variância explicada depois do detrending e do reescalamento.
+DCA1: 0.7171
+DCA2: 0.3430
+DCA3: 0.1673
+DCA4: 0.03794
+Axis lengths: Comprimento dos eixos. Indicam a extensão dos dados ao longo de cada eixo.
+DCA1: 4.1449
+DCA2: 3.2131
+DCA3: 2.7721
+DCA4: 1.76694
+Resumo da Interpretação
+Eixos (DCA1, DCA2, etc.): Representam diferentes dimensões dos dados. O primeiro eixo (DCA1) explica a maior parte da variação, seguido pelo segundo eixo (DCA2), e assim por diante.
+Eigenvalues: Valores que indicam a quantidade de variação explicada por cada eixo. Eixos com valores maiores são mais importantes para entender a variação nos dados.
+Axis lengths: Indicam a amplitude dos dados ao longo de cada eixo. Eixos mais longos sugerem maior variabilidade ao longo daquela dimensão.
+Portanto, a análise de correspondência detrended (DCA) foi usada para entender a variação nos dados de abundância de espécies. Os resultados mostram quantas dimensões (eixos) foram analisadas, quanta variação cada eixo explica (eigenvalues) e a extensão da variabilidade dos dados ao longo de cada eixo (axis lengths).</p>
+<div class="sourceCode" id="cb661"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'sites'</span>, type <span class="op">=</span> <span class="st">'p'</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Warning in plot.xy(xy.coords(x, y), type = type, ...): "optimize" não é um
+## parâmetro gráfico</code></pre>
+<div class="sourceCode" id="cb663"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'species'</span>, type <span class="op">=</span> <span class="st">'t'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'sp'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/orditorp.html">orditorp</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'sp'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'sp'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordilabel.html">ordilabel</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'sp'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">DCA</span>, col <span class="op">=</span> <span class="va">lvs</span>, pch <span class="op">=</span> <span class="va">grp</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">DCA</span>, col <span class="op">=</span> <span class="va">lvs</span>, pch <span class="op">=</span> <span class="va">lvs</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span> <span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordihull.html">ordispider</a></span><span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">lvs</span>, show.groups <span class="op">=</span> <span class="va">i</span>, col <span class="op">=</span> <span class="va">i</span>, label <span class="op">=</span> <span class="cn">T</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span> <span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordihull.html">ordihull</a></span><span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">lvs</span>, show.groups <span class="op">=</span> <span class="va">i</span>, col <span class="op">=</span> <span class="va">i</span>, lty <span class="op">=</span> <span class="st">'dotted'</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">DCA</span>, col <span class="op">=</span> <span class="va">lvs</span>, pch <span class="op">=</span> <span class="va">lvs</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span> <span class="op">(</span><span class="va">lvs</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordihull.html">ordihull</a></span> <span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">lvs</span>, show.group <span class="op">=</span> <span class="va">i</span>, col <span class="op">=</span> <span class="va">i</span>, draw <span class="op">=</span> <span class="st">'polygon'</span>, label <span class="op">=</span> <span class="cn">T</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">'http://www.davidzeleny.net/anadat-r/doku.php/en:customized_functions:ordicenter?do=export_code&amp;codeblock=0'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu">ordicenter</span><span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">grp</span>, col <span class="op">=</span> <span class="st">'red'</span>, cex <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="va">scaling.parameter</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">lvs</span><span class="op">)</span><span class="op">)</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/vector.html">as.vector</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">lvs</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span> <span class="op">(</span><span class="va">lvs</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu">ordicenter</span> <span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">lvs</span>, show.groups <span class="op">=</span> <span class="va">i</span>, col <span class="op">=</span> <span class="va">i</span>, cex <span class="op">=</span> <span class="fl">4</span><span class="op">*</span><span class="va">scaling.parameter</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">m_hab</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiplot.html">ordiplot</a></span><span class="op">(</span><span class="va">DCA</span>, display <span class="op">=</span> <span class="st">'si'</span>, type <span class="op">=</span> <span class="st">'n'</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://vegandevs.github.io/vegan/reference/ordiarrows.html">ordiarrows</a></span><span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">env.data</span><span class="op">$</span><span class="va">area</span>, order.by <span class="op">=</span> <span class="va">grp</span>, startmark <span class="op">=</span> <span class="fl">1</span>, label <span class="op">=</span> <span class="cn">TRUE</span>, length <span class="op">=</span> <span class="fl">.1</span><span class="op">)</span> <span class="co">#integers</span></span></code></pre></div>
+<pre><code>##  [1] "h.macroph"    "h.grass"      "h.subveg"     "h.overhveg"   "h.litter"    
+##  [6] "h.filalgae"   "h.attalgae"   "h.roots"      "h.lrgdeb"     "h.smldeb"    
+## [11] "s.mud"        "s.sand"       "s.smlgrav"    "s.lrggrav"    "s.cobbles"   
+## [16] "s.rocks"      "s.bedrock"    "m.elev"       "m.river"      "m.stream"    
+## [21] "m.distsource" "m.distmouth"  "m.maxslope"   "m.maxdepth"   "m.habdepth"  
+## [26] "m.width"      "a.veloc"      "a.temp"       "a.do"         "a.transp"</code></pre>
+<p><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-1.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-2.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-3.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-4.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-5.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-6.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-7.png" alt="" width="672"><img src="fundamentos_de_ecologia_numerica_files/figure-html/unnamed-chunk-394-8.png" alt="" width="672"></p>
+<div id="fazendo-gráficos-em-3d" class="section level3" number="24.4.1">
+<h3>
+<span class="header-section-number">24.4.1</span> Fazendo gráficos em 3D<a class="anchor" aria-label="anchor" href="#fazendo-gr%C3%A1ficos-em-3d"><i class="fas fa-link"></i></a>
+</h3>
+<p>Ao executar a função ´ordirgl()´ procure pelo widget criado usando o pacote <code>rgl</code> e abra-o em uma segunda tela.</p>
+<div class="sourceCode" id="cb665"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span> <span class="op">(</span><span class="va"><a href="https://cran.r-project.org/">vegan3d</a></span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+## Anexando pacote: 'vegan3d'</code></pre>
+<pre><code>## Os seguintes objetos são mascarados por 'package:vegan':
+## 
+##     orditkplot, panel.ordi3d, prepanel.ordi3d</code></pre>
+<div class="sourceCode" id="cb668"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/dmurdoch/rgl">rgl</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/vegan3d/man/ordirgl.html">ordirgl</a></span><span class="op">(</span><span class="va">DCA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/vegan3d/man/ordirgl.html">orglspider</a></span><span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">grp</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">'http://www.davidzeleny.net/anadat-r/doku.php/en:customized_functions:orglhull?do=export_code&amp;codeblock=1'</span><span class="op">)</span></span>
+<span><span class="co">#orglhull(DCA, groups = grp, col = 'tomato', alpha = 0.5) não funciona mais</span></span></code></pre></div>
+</div>
+<div id="fazendo-a-animação-do-gráfico" class="section level3" number="24.4.2">
+<h3>
+<span class="header-section-number">24.4.2</span> Fazendo a animação do gráfico<a class="anchor" aria-label="anchor" href="#fazendo-a-anima%C3%A7%C3%A3o-do-gr%C3%A1fico"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb669"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#veg.data &lt;- read.delim ('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/vltava-spe.txt', row.names = 1)</span></span>
+<span><span class="co">#env.data &lt;- read.delim ('https://raw.githubusercontent.com/zdealveindy/anadat-r/master/data/vltava-env.txt')</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://docs.ropensci.org/magick/">magick</a></span><span class="op">)</span></span>
+<span><span class="va">temp.dir</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html">tempdir</a></span> <span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">DCA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://vegandevs.github.io/vegan/reference/decorana.html">decorana</a></span><span class="op">(</span>veg <span class="op">=</span> <span class="va">com.data</span><span class="op">)</span></span>
+<span><span class="co">#rgl.bg(color = 'white')  # makes the background white não funciona mais</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/vegan3d/man/ordirgl.html">ordirgl</a></span><span class="op">(</span><span class="va">DCA</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://dmurdoch.github.io/rgl/dev/reference/play3d.html">movie3d</a></span><span class="op">(</span><span class="fu"><a href="https://dmurdoch.github.io/rgl/dev/reference/spin3d.html">spin3d</a></span><span class="op">(</span>axis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span><span class="op">)</span><span class="op">)</span>, duration<span class="op">=</span><span class="fl">60</span><span class="op">/</span><span class="fl">5</span>, movie <span class="op">=</span> <span class="st">"ordirgl"</span>, fps <span class="op">=</span> <span class="fl">20</span>, dir <span class="op">=</span> <span class="va">temp.dir</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/vegan3d/man/ordirgl.html">orglspider</a></span><span class="op">(</span><span class="va">DCA</span>, groups <span class="op">=</span> <span class="va">grp</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://dmurdoch.github.io/rgl/dev/reference/play3d.html">movie3d</a></span><span class="op">(</span><span class="fu"><a href="https://dmurdoch.github.io/rgl/dev/reference/spin3d.html">spin3d</a></span><span class="op">(</span>axis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">1</span>,<span class="fl">0</span><span class="op">)</span><span class="op">)</span>, duration<span class="op">=</span><span class="fl">60</span><span class="op">/</span><span class="fl">5</span>, movie <span class="op">=</span> <span class="st">"orglspider"</span>, fps <span class="op">=</span> <span class="fl">20</span>, dir <span class="op">=</span> <span class="va">temp.dir</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://davidcsterratt.github.io/geometry/">geometry</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="st">'http://www.davidzeleny.net/anadat-r/doku.php/en:customized_functions:orglhull?do=export_code&amp;codeblock=1'</span><span class="op">)</span></span>
+<span><span class="co">#orglhull(DCA, groups = grp, col = 'tomato', alpha = 0.5) #não funciona mais</span></span>
+<span><span class="co">#movie3d(spin3d(axis = c(0,1,0)), duration=60/5, movie = "orglhull", fps = 20, dir = temp.dir)</span></span>
+<span><span class="co"># Gif files are stored in tempdir:</span></span>
+<span><span class="co">#temp.dir</span></span></code></pre></div>
+</div>
+</div>
+<div id="apêndices-18" class="section level2 unnumbered">
+<h2>Apêndices<a class="anchor" aria-label="anchor" href="#ap%C3%AAndices-18"><i class="fas fa-link"></i></a>
+</h2>
+<div id="script-limpo-13" class="section level3 unnumbered">
+<h3>Script limpo<a class="anchor" aria-label="anchor" href="#script-limpo-13"><i class="fas fa-link"></i></a>
+</h3>
+<p>Aqui apresento o scrip na íntegra sem os textos ou outros comentários. Você pode copiar e colar no R para executa-lo. Lembre de remover os <span style="color:green"><code>#</code></span> ou <span style="color:green"><code>##</code></span> caso necessite executar essas linhas.</p>
+</div>
+</div>
+<div id="referências-20" class="section level2 unnumbered">
+<h2>Referências<a class="anchor" aria-label="anchor" href="#refer%C3%AAncias-20"><i class="fas fa-link"></i></a>
+</h2>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="pca.html"><span class="header-section-number">23</span> R Módulo 12 - Análise de Componentes Principais - PCA</a></div>
+<div class="next"><a href="nmds.html"><span class="header-section-number">25</span> R Módulo 13.1 - Análise de Ordenação - NMDS</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li>
+<a class="nav-link" href="#dcaordgraf"><span class="header-section-number">24</span> R Modulo 13 - Gráficos de ordenação e DCA</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#apresenta%C3%A7%C3%A3o-19">Apresentação</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#organiza%C3%A7%C3%A3o-b%C3%A1sica-16"><span class="header-section-number">24.1</span> Organização básica</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#sobre-os-dados-do-ppbio-7"><span class="header-section-number">24.1.1</span> Sobre os dados do PPBio</a></li>
+<li><a class="nav-link" href="#a-planilha-ppbio-grupos"><span class="header-section-number">24.1.2</span> A planilha PPBio Grupos</a></li>
+<li><a class="nav-link" href="#importando-as-planilhas"><span class="header-section-number">24.1.3</span> Importando as planilhas</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#rein%C3%ADcio-1-2"><span class="header-section-number">24.2</span> REINÍCIO 1</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#relativizando-e-transformando"><span class="header-section-number">24.2.1</span> Relativizando e transformando</a></li></ul>
+</li>
+<li><a class="nav-link" href="#rein%C3%ADcio-2-1"><span class="header-section-number">24.3</span> REINÍCIO 2</a></li>
+<li>
+<a class="nav-link" href="#dca"><span class="header-section-number">24.4</span> DCA</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#fazendo-gr%C3%A1ficos-em-3d"><span class="header-section-number">24.4.1</span> Fazendo gráficos em 3D</a></li>
+<li><a class="nav-link" href="#fazendo-a-anima%C3%A7%C3%A3o-do-gr%C3%A1fico"><span class="header-section-number">24.4.2</span> Fazendo a animação do gráfico</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#ap%C3%AAndices-18">Apêndices</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#script-limpo-13">Script limpo</a></li></ul>
+</li>
+<li><a class="nav-link" href="#refer%C3%AAncias-20">Referências</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Fundamentos de Ecologia Numérica</strong>: Disciplina de Ecologia Numérica do Curso de Ciências Biológicas do Campus V da UEPB" was written by Prof. Elvio S. F. Medeiros, Laboratório de Ecologia, Universidade Estadual da Paraíba, Campus V, João Pessoa, PB. It was last built on Last updated: 15/09/2026 12:34:34.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
